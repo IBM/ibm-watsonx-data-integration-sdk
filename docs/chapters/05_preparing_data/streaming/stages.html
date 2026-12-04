@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -358,7 +372,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-specific-output-streams">Connecting to Specific Output Streams</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-all-stages-connected-to-a-stage">Listing all Stages Connected to a Stage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disconnecting-stages">Disconnecting Stages</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chaining-stage-s-connect-and-disconnect-operations">Chaining Stage’s Connect and Disconnect Operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chaining-stage-connect-and-disconnect-operations">Chaining Stage Connect and Disconnect Operations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#editing-a-stage-s-configuration">Editing a Stage’s Configuration</a></li>
 </ul>
             </nav>
@@ -718,8 +732,8 @@ or it can receive input data from a stage.</p>
 </pre></div>
 </div>
 </section>
-<section id="chaining-stage-s-connect-and-disconnect-operations">
-<span id="preparing-data-streaming-chaining-stage-connect-disconnect"></span><h2>Chaining Stage’s Connect and Disconnect Operations<a class="headerlink" href="#chaining-stage-s-connect-and-disconnect-operations" title="Link to this heading">#</a></h2>
+<section id="chaining-stage-connect-and-disconnect-operations">
+<span id="preparing-data-streaming-chaining-stage-connect-disconnect"></span><h2>Chaining Stage Connect and Disconnect Operations<a class="headerlink" href="#chaining-stage-connect-and-disconnect-operations" title="Link to this heading">#</a></h2>
 <p>Instead of connecting each stage one by one, it is possible to write everything in a single line of code by using chaining:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">source</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">add_stage</span><span class="p">(</span><span class="s1">&#39;Dev Data Generator&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">processor</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">add_stage</span><span class="p">(</span><span class="s1">&#39;Field Remover&#39;</span><span class="p">)</span>
@@ -808,7 +822,7 @@ You can print the configuration and edit it similarly to a <code class="xref py 
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-specific-output-streams">Connecting to Specific Output Streams</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-all-stages-connected-to-a-stage">Listing all Stages Connected to a Stage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disconnecting-stages">Disconnecting Stages</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chaining-stage-s-connect-and-disconnect-operations">Chaining Stage’s Connect and Disconnect Operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chaining-stage-connect-and-disconnect-operations">Chaining Stage Connect and Disconnect Operations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#editing-a-stage-s-configuration">Editing a Stage’s Configuration</a></li>
 </ul>
   </nav></div>

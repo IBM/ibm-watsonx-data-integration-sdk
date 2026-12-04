@@ -19,14 +19,14 @@ Listing all accessible accounts
 In the UI, click your account name in the top-right corner to open the account picker and view all accounts you have access to.
 
 .. image:: /_static/images/accounts/list_accounts.png
-   :alt: Screenshot of the Account lists in the UI
+   :alt: Screenshot of the account list in the UI
    :align: center
    :width: 100%
 
 In the SDK, accounts can be retrieved using the :py:attr:`Platform.accounts <ibm_watsonx_data_integration.platform.Platform.accounts>` property.
 This property returns an :py:class:`~ibm_watsonx_data_integration.cpd_models.account_model_aws.AccountsAWS` object.
 
-.. skip: start 'AWS accounts are only available on aws'
+.. skip: start 'AWS accounts are only available on AWS'
 
 .. code-block:: python
 
@@ -42,7 +42,7 @@ You can use the :py:attr:`Platform.current_account <ibm_watsonx_data_integration
 This property returns an :py:class:`~ibm_watsonx_data_integration.cpd_models.account_model_aws.AccountAWS` object.
 By default, it is the first account you joined or the first one listed in your account list.
 
-.. skip: start 'AWS accounts are only available on aws'
+.. skip: start 'AWS accounts are only available on AWS'
 
 .. code-block:: python
 
@@ -59,7 +59,7 @@ Accounts can be retrieved using the :py:attr:`Platform.accounts <ibm_watsonx_dat
 You can also filter the returned account using the ``account_id`` attribute.
 This property returns an :py:class:`~ibm_watsonx_data_integration.cpd_models.account_model_aws.AccountAWS` object.
 
-.. skip: start 'AWS accounts are only available on aws'
+.. skip: start 'AWS accounts are only available on AWS'
 
 .. code-block:: python
 

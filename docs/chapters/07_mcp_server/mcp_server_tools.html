@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -351,22 +365,29 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#version-tools">Version Tools</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-tools">Resource Tools</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-tools">Execution Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#session-tools">Session Tools</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-discovery-tools-streaming">Stage Discovery Tools (Streaming)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-discovery-tools-batch">Stage Discovery Tools (Batch)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-discovery-tools-udi">Operator Discovery Tools (UDI)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-tools">Available Tools</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#search-sdk-documentation">search_sdk_documentation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-model-reference">get_model_reference</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-mcp-version">get_mcp_version</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-sdk-version">get_sdk_version</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-version">get_version</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-resources">list_resources</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-resource">read_resource</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execute-script">execute_script</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-execution-result">get_execution_result</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cancel-execution">cancel_execution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manage-session">manage_session</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-available-streaming-stages">list_available_streaming_stages</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-all-available-stage-configurations-streaming">list_all_available_stage_configurations_streaming</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-available-batch-stages">list_available_batch_stages</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-all-available-stage-configurations-batch">list_all_available_stage_configurations_batch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-available-udi-operators">list_available_udi_operators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-all-available-operator-configurations-udi">list_all_available_operator_configurations_udi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discovery-result-caching">Discovery Result Caching</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-availability">Tool Availability</a></li>
@@ -396,8 +417,7 @@ document.write(`
 <section id="version-tools">
 <h3>Version Tools<a class="headerlink" href="#version-tools" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>get_mcp_version</strong> - Get the current version of the MCP server</p></li>
-<li><p><strong>get_sdk_version</strong> - Get the version of the IBM watsonx.data Integration SDK</p></li>
+<li><p><strong>get_version</strong> - Get the version of the MCP server or of the IBM watsonx.data Integration SDK</p></li>
 </ul>
 </section>
 <section id="resource-tools">
@@ -410,21 +430,36 @@ document.write(`
 <section id="execution-tools">
 <h3>Execution Tools<a class="headerlink" href="#execution-tools" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>execute_script</strong> - Execute generated Python scripts for validation (stdio only, requires auth)</p></li>
+<li><p><strong>execute_script</strong> - Execute generated Python scripts, keeping variables between runs in the same session (requires auth)</p></li>
+<li><p><strong>get_execution_result</strong> - Get the result of a long-running script (requires auth)</p></li>
+<li><p><strong>cancel_execution</strong> - Stop a running script (requires auth)</p></li>
+</ul>
+</section>
+<section id="session-tools">
+<h3>Session Tools<a class="headerlink" href="#session-tools" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>manage_session</strong> - List, inspect, or clear the variables saved for script sessions</p></li>
 </ul>
 </section>
 <section id="stage-discovery-tools-streaming">
 <h3>Stage Discovery Tools (Streaming)<a class="headerlink" href="#stage-discovery-tools-streaming" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>list_available_streaming_stages</strong> - List available streaming stages (stdio only, requires auth)</p></li>
-<li><p><strong>list_all_available_stage_configurations_streaming</strong> - Get streaming stage configurations (stdio only, requires auth)</p></li>
+<li><p><strong>list_available_streaming_stages</strong> - List available streaming stages (requires auth)</p></li>
+<li><p><strong>list_all_available_stage_configurations_streaming</strong> - Get streaming stage configurations (requires auth)</p></li>
 </ul>
 </section>
 <section id="stage-discovery-tools-batch">
 <h3>Stage Discovery Tools (Batch)<a class="headerlink" href="#stage-discovery-tools-batch" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>list_available_batch_stages</strong> - List available batch stages (stdio only, requires auth)</p></li>
-<li><p><strong>list_all_available_stage_configurations_batch</strong> - Get batch stage configurations (stdio only, requires auth)</p></li>
+<li><p><strong>list_available_batch_stages</strong> - List available batch stages (requires auth)</p></li>
+<li><p><strong>list_all_available_stage_configurations_batch</strong> - Get batch stage configurations (requires auth)</p></li>
+</ul>
+</section>
+<section id="operator-discovery-tools-udi">
+<h3>Operator Discovery Tools (UDI)<a class="headerlink" href="#operator-discovery-tools-udi" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>list_available_udi_operators</strong> - List available UDI operators (requires auth)</p></li>
+<li><p><strong>list_all_available_operator_configurations_udi</strong> - Get UDI operator configurations (requires auth)</p></li>
 </ul>
 </section>
 </section>
@@ -432,13 +467,13 @@ document.write(`
 <h2>Available Tools<a class="headerlink" href="#available-tools" title="Link to this heading">#</a></h2>
 <section id="search-sdk-documentation">
 <h3>search_sdk_documentation<a class="headerlink" href="#search-sdk-documentation" title="Link to this heading">#</a></h3>
-<p>Searches IBM watsonx.data Integration SDK documentation using semantic similarity. This tool uses vector search to find the most relevant documentation sections across all indexed SDK documentation based on a natural language query.</p>
+<p>Searches IBM watsonx.data Integration SDK documentation using semantic similarity. This tool uses vector search to find the most relevant documentation sections across all indexed SDK documentation based on a natural language query. The server indexes the documentation that matches the installed SDK version (see <a class="reference internal" href="mcp_server_setup.html#mcp-docs-version-matching"><span class="std std-ref">Documentation Version Matching</span></a>).</p>
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">query</span></code> (required): Search query describing what to find</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">top_k</span></code> (optional): Number of top results to return (default: 5, max: 20)</p></li>
 </ul>
-<p><strong>Returns</strong>: Relevant documentation sections with source information</p>
+<p><strong>Returns</strong>: Relevant documentation sections with source information. If no documentation could be loaded when the server started, returns an error message instead.</p>
 <p><strong>Example queries</strong>:</p>
 <ul class="simple">
 <li><p>“How do I authenticate with the platform?”</p></li>
@@ -463,15 +498,14 @@ document.write(`
 <li><p><code class="docutils literal notranslate"><span class="pre">Schedule</span></code></p></li>
 </ul>
 </section>
-<section id="get-mcp-version">
-<h3>get_mcp_version<a class="headerlink" href="#get-mcp-version" title="Link to this heading">#</a></h3>
-<p>Returns the current version of the MCP server.</p>
+<section id="get-version">
+<h3>get_version<a class="headerlink" href="#get-version" title="Link to this heading">#</a></h3>
+<p>Returns the version of the MCP server or of the installed IBM watsonx.data Integration SDK.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">component</span></code> (required): <code class="docutils literal notranslate"><span class="pre">mcp</span></code> for the MCP server version, or <code class="docutils literal notranslate"><span class="pre">sdk</span></code> for the SDK version</p></li>
+</ul>
 <p><strong>Returns</strong>: Version string</p>
-</section>
-<section id="get-sdk-version">
-<h3>get_sdk_version<a class="headerlink" href="#get-sdk-version" title="Link to this heading">#</a></h3>
-<p>Returns the version of the IBM watsonx.data Integration SDK.</p>
-<p><strong>Returns</strong>: SDK version string</p>
 </section>
 <section id="list-resources">
 <h3>list_resources<a class="headerlink" href="#list-resources" title="Link to this heading">#</a></h3>
@@ -488,25 +522,92 @@ document.write(`
 <p><strong>Example URIs</strong>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">watsonx://best_practices</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">intent://overview</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">intent://batch-flow</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">intent://streaming-flow</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">intent://udi-flow</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">skill://platform/SKILL.md</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">skill://project/SKILL.md</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">skill://batch-flows/SKILL.md</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">skill://streaming-flows/SKILL.md</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skill://create-udi-flow/SKILL.md</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">skill://jobs-and-job-runs/SKILL.md</span></code></p></li>
 </ul>
 </section>
 <section id="execute-script">
 <h3>execute_script<a class="headerlink" href="#execute-script" title="Link to this heading">#</a></h3>
-<p>Executes generated Python scripts in an isolated subprocess with a 60-second timeout. The script runs with telemetry headers identifying MCP server usage.</p>
+<p>Executes a generated Python script in an isolated subprocess. Variables a script creates are saved to its session, so later scripts in the same session can reuse objects such as <code class="docutils literal notranslate"><span class="pre">auth</span></code>, <code class="docutils literal notranslate"><span class="pre">platform</span></code>, <code class="docutils literal notranslate"><span class="pre">project</span></code>, and <code class="docutils literal notranslate"><span class="pre">flow</span></code> without recreating them. Imported modules, functions, names that start with an underscore, and objects that can’t be pickled are not saved, so each script must repeat the imports it uses. The script runs with telemetry headers identifying MCP server usage.</p>
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">code</span></code> (required): The Python script to execute</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">session_id</span></code> (optional): The session to run the script in. If omitted, the server starts a new session and returns its ID. Pass that ID on later calls to reuse the saved variables.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disable_cache</span></code> (optional): If <code class="docutils literal notranslate"><span class="pre">true</span></code>, the script doesn’t load or save session variables (default: <code class="docutils literal notranslate"><span class="pre">false</span></code>). Intended for troubleshooting.</p></li>
 </ul>
-<p><strong>Returns</strong>: Execution results including return code, stdout, and stderr</p>
+<p><strong>Returns</strong>: A JSON object whose <code class="docutils literal notranslate"><span class="pre">status</span></code> field is one of:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">completed</span></code> - The script exited successfully, and its variables were saved to the session.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">failed</span></code> - The script exited with a non-zero return code, for example because of an unhandled exception. <code class="docutils literal notranslate"><span class="pre">error</span></code> describes the failure, and the script’s traceback appears in <code class="docutils literal notranslate"><span class="pre">output</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code> - The script ran longer than the subprocess timeout (default: 600 seconds). Its variables were not saved.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cancelled</span></code> - The script was stopped with <code class="docutils literal notranslate"><span class="pre">cancel_execution</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">interrupted</span></code> - The server restarted while the script was running. Run the script again.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">running</span></code> - The script was still running when the poll budget (default: 50 seconds) ran out, or the session was already running another script. Call <code class="docutils literal notranslate"><span class="pre">get_execution_result</span></code> with the returned <code class="docutils literal notranslate"><span class="pre">execution_id</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rejected</span></code> - The server was already running its maximum number of scripts (default: 16). Try again later.</p></li>
+</ul>
+<p>A finished result also includes <code class="docutils literal notranslate"><span class="pre">execution_id</span></code>, <code class="docutils literal notranslate"><span class="pre">session_id</span></code>, <code class="docutils literal notranslate"><span class="pre">output</span></code>, and the output paging fields described under <code class="docutils literal notranslate"><span class="pre">get_execution_result</span></code>.</p>
 <p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
 <p><strong>Security</strong>: Rejects scripts that access private attributes (patterns matching <code class="docutils literal notranslate"><span class="pre">\._[a-zA-Z]</span></code>)</p>
+<p>To change the timeout, the poll budget, or other limits, see <a class="reference internal" href="mcp_server_setup.html#mcp-execution-settings"><span class="std std-ref">Script Execution Settings</span></a>.</p>
+</section>
+<section id="get-execution-result">
+<h3>get_execution_result<a class="headerlink" href="#get-execution-result" title="Link to this heading">#</a></h3>
+<p>Returns the result of a script that <code class="docutils literal notranslate"><span class="pre">execute_script</span></code> reported as <code class="docutils literal notranslate"><span class="pre">running</span></code>. This tool is read-only and safe to call repeatedly. It never runs code.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">execution_id</span></code> (required): The <code class="docutils literal notranslate"><span class="pre">execution_id</span></code> returned by <code class="docutils literal notranslate"><span class="pre">execute_script</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_seconds</span></code> (optional): How long to wait for the script to finish before returning (default: 50). The wait never exceeds the server’s poll budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output_offset</span></code> (optional): Byte offset to start reading output from (default: 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_output_bytes</span></code> (optional): Maximum number of output bytes to return (default: 65536)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tail</span></code> (optional): If <code class="docutils literal notranslate"><span class="pre">true</span></code>, return the last <code class="docutils literal notranslate"><span class="pre">max_output_bytes</span></code> of output instead of reading from <code class="docutils literal notranslate"><span class="pre">output_offset</span></code> (default: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p></li>
+</ul>
+<p><strong>Returns</strong>: A JSON object with the same <code class="docutils literal notranslate"><span class="pre">status</span></code> values as <code class="docutils literal notranslate"><span class="pre">execute_script</span></code>. While the script is running, the object includes <code class="docutils literal notranslate"><span class="pre">elapsed_seconds</span></code>. After the script finishes, the object includes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output</span></code> - Captured output (stdout and stderr) for the requested range</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">next_offset</span></code> - Where this page of output starts, and where the next page starts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total_output_bytes</span></code> - Total size of the captured output</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output_truncated</span></code> - <code class="docutils literal notranslate"><span class="pre">true</span></code> if more output is available. Call again with <code class="docutils literal notranslate"><span class="pre">output_offset</span></code> set to <code class="docutils literal notranslate"><span class="pre">next_offset</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">capture_capped</span></code> - <code class="docutils literal notranslate"><span class="pre">true</span></code> if the script produced more output than the server keeps (default: 100 MiB)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error</span></code> - Why the script failed or timed out, when applicable</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">traceback</span></code> and <code class="docutils literal notranslate"><span class="pre">detail</span></code> - Extra diagnostics, when available. For example, <code class="docutils literal notranslate"><span class="pre">detail</span></code> explains an <code class="docutils literal notranslate"><span class="pre">interrupted</span></code> status.</p></li>
+</ul>
+<p>If the <code class="docutils literal notranslate"><span class="pre">execution_id</span></code> is unknown or its result has been removed, <code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">unknown</span></code>. Finished results are kept for at least 5 minutes after they’re first returned, or 24 hours if they’re never retrieved, unless the server reaches its record limit.</p>
+<p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
+</section>
+<section id="cancel-execution">
+<h3>cancel_execution<a class="headerlink" href="#cancel-execution" title="Link to this heading">#</a></h3>
+<p>Stops a running script and marks it <code class="docutils literal notranslate"><span class="pre">cancelled</span></code>. The session can run another script right away, and output captured before the cancellation is kept. Cancelling a script that has already finished does nothing and returns its current result.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">execution_id</span></code> (required): The <code class="docutils literal notranslate"><span class="pre">execution_id</span></code> returned by <code class="docutils literal notranslate"><span class="pre">execute_script</span></code></p></li>
+</ul>
+<p><strong>Returns</strong>: The result object for the execution, or <code class="docutils literal notranslate"><span class="pre">status</span></code> <code class="docutils literal notranslate"><span class="pre">unknown</span></code> if the <code class="docutils literal notranslate"><span class="pre">execution_id</span></code> is not found</p>
+<p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
+</section>
+<section id="manage-session">
+<h3>manage_session<a class="headerlink" href="#manage-session" title="Link to this heading">#</a></h3>
+<p>Lists, inspects, or clears the variables saved for <code class="docutils literal notranslate"><span class="pre">execute_script</span></code> sessions.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">action</span></code> (required): The action to perform:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code> - List the IDs of all sessions that have saved variables</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inspect</span></code> - List the names and types of the variables saved for a session</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clear</span></code> - Delete a session’s saved variables and stored script results. The next script in that session starts fresh.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">session_id</span></code> (required for <code class="docutils literal notranslate"><span class="pre">inspect</span></code> and <code class="docutils literal notranslate"><span class="pre">clear</span></code>): The session to act on</p></li>
+</ul>
+<p><strong>Returns</strong>: A text summary of the result</p>
+<p><strong>Availability</strong>: Both stdio and SSE transports. <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> does not disable this tool.</p>
 </section>
 <section id="list-available-streaming-stages">
 <h3>list_available_streaming_stages<a class="headerlink" href="#list-available-streaming-stages" title="Link to this heading">#</a></h3>
@@ -517,7 +618,7 @@ document.write(`
 <li><p><code class="docutils literal notranslate"><span class="pre">flow_id</span></code> (required): Flow ID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> (optional): The API URL (uses region_name if not provided)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code> (optional): The base authentication URL (default: <code class="docutils literal notranslate"><span class="pre">https://cloud.ibm.com</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional, SaaS only): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’). Required when <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> is not provided; there is no default region.</p></li>
 </ul>
 <p><strong>Returns</strong>: List of stage information dictionaries with complete stage metadata (excludes config_definitions)</p>
 <p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
@@ -532,10 +633,15 @@ document.write(`
 <li><p><code class="docutils literal notranslate"><span class="pre">stage_labels</span></code> (required): List of specific stage labels to get configurations for</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> (optional): The API URL (uses region_name if not provided)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code> (optional): The base authentication URL (default: <code class="docutils literal notranslate"><span class="pre">https://cloud.ibm.com</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional, SaaS only): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’). Required when <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> is not provided; there is no default region.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page</span></code> (optional): 1-based page number (default: 1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page_size</span></code> (optional): Number of stage labels per page (default: 5, min: 1, max: 10)</p></li>
 </ul>
-<p><strong>Returns</strong>: Dictionary mapping stage labels to their configuration details, including:</p>
+<p><strong>Returns</strong>: A paginated object:</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">page_size</span></code>, <code class="docutils literal notranslate"><span class="pre">total_items</span></code>, and <code class="docutils literal notranslate"><span class="pre">total_pages</span></code> - Pagination details. If <code class="docutils literal notranslate"><span class="pre">total_pages</span></code> is greater than 1, call the tool again with the next <code class="docutils literal notranslate"><span class="pre">page</span></code> value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> - Dictionary mapping stage labels to lists of configuration properties. Each property includes:</p>
+<ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">description</span></code>: Configuration field description</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sdk_config_name</span></code>: The actual key used in Stage.configuration</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>: Field type</p></li>
@@ -543,7 +649,10 @@ document.write(`
 <li><p><code class="docutils literal notranslate"><span class="pre">default</span></code>: Default value</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">accepted_values</span></code>: List of accepted values (if applicable)</p></li>
 </ul>
-<p><strong>Availability</strong>: stdio transport only (requires authentication)</p>
+</li>
+</ul>
+<p>If the flow’s available stages can’t be read, the tool returns an object with only an <code class="docutils literal notranslate"><span class="pre">error</span></code> field.</p>
+<p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
 </section>
 <section id="list-available-batch-stages">
 <h3>list_available_batch_stages<a class="headerlink" href="#list-available-batch-stages" title="Link to this heading">#</a></h3>
@@ -554,7 +663,7 @@ document.write(`
 <li><p><code class="docutils literal notranslate"><span class="pre">flow_id</span></code> (required): Batch flow ID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> (optional): The API URL (uses region_name if not provided)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code> (optional): The base authentication URL (default: <code class="docutils literal notranslate"><span class="pre">https://cloud.ibm.com</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional, SaaS only): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’). Required when <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> is not provided; there is no default region.</p></li>
 </ul>
 <p><strong>Returns</strong>: List of stage information dictionaries with complete stage metadata</p>
 <p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
@@ -565,28 +674,90 @@ document.write(`
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">stage_labels</span></code> (required): List of specific stage labels to get configurations for (e.g., [“Row Generator”, “PostgreSQL”])</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page</span></code> (optional): 1-based page number (default: 1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page_size</span></code> (optional): Number of stage labels per page (default: 5, min: 1, max: 10)</p></li>
 </ul>
-<p><strong>Returns</strong>: Dictionary mapping stage labels to their configuration details, including:</p>
+<p><strong>Returns</strong>: A paginated object:</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">page_size</span></code>, <code class="docutils literal notranslate"><span class="pre">total_items</span></code>, and <code class="docutils literal notranslate"><span class="pre">total_pages</span></code> - Pagination details. If <code class="docutils literal notranslate"><span class="pre">total_pages</span></code> is greater than 1, call the tool again with the next <code class="docutils literal notranslate"><span class="pre">page</span></code> value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> - Dictionary mapping stage labels to their configuration details, including:</p>
+<ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">configuration_class</span></code>: Name of the configuration class</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">available_properties</span></code>: Dictionary of properties with:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>: Type annotation string</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">current_value</span></code>: Current/default value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">default_value</span></code>: Default value as a string (enum defaults are shown as <code class="docutils literal notranslate"><span class="pre">&lt;enum_class&gt;.&lt;MEMBER&gt;</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">value_type</span></code>: Python type name</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">description</span></code>: Field description (if available from Pydantic model)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">enum_values</span></code>: Dictionary of enum member names to values (if applicable)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">enum_class</span></code>: Full qualified enum class name (if applicable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enum_class</span></code>: Enum class name, prefixed with its module name (if applicable)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">enum_import</span></code>: Import path for the enum (if applicable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model_class</span></code>: Class name of the nested model, for properties that take a nested model</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model_import</span></code>: Import path for the nested model (if applicable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model_fields</span></code>: Dictionary of the nested model’s field names to their types (if applicable)</p></li>
 </ul>
 </li>
 </ul>
+</li>
+</ul>
+<p>A stage label that can’t be resolved appears in <code class="docutils literal notranslate"><span class="pre">data</span></code> with an <code class="docutils literal notranslate"><span class="pre">error</span></code> entry. If the lookup fails entirely, the tool returns an object with only an <code class="docutils literal notranslate"><span class="pre">error</span></code> field.</p>
 <p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
+</section>
+<section id="list-available-udi-operators">
+<h3>list_available_udi_operators<a class="headerlink" href="#list-available-udi-operators" title="Link to this heading">#</a></h3>
+<p>Returns all available operator information for a UDI (Unstructured Data Integration) flow, read from the flow’s <code class="docutils literal notranslate"><span class="pre">operators_metadata</span></code> property.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">project_id</span></code> (required): Project ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flow_id</span></code> (required): UDI flow ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> (optional): The API URL (uses region_name if not provided)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code> (optional): The base authentication URL (default: <code class="docutils literal notranslate"><span class="pre">https://cloud.ibm.com</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional, SaaS only): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’). Required when <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> is not provided; there is no default region.</p></li>
+</ul>
+<p><strong>Returns</strong>: List of operator information dictionaries with complete operator metadata</p>
+<p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
+</section>
+<section id="list-all-available-operator-configurations-udi">
+<h3>list_all_available_operator_configurations_udi<a class="headerlink" href="#list-all-available-operator-configurations-udi" title="Link to this heading">#</a></h3>
+<p>Returns the configurable properties for the specified UDI operator types, including their types, default values, and accepted values.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">project_id</span></code> (required): Project ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flow_id</span></code> (required): UDI flow ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">operator_types</span></code> (required): List of operator types to get configurations for. Use the exact <code class="docutils literal notranslate"><span class="pre">operator_type</span></code> values returned by <code class="docutils literal notranslate"><span class="pre">list_available_udi_operators</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> (optional): The API URL (uses region_name if not provided)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code> (optional): The base authentication URL (default: <code class="docutils literal notranslate"><span class="pre">https://cloud.ibm.com</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> (optional, SaaS only): Region name from IBMCloudRegion enum (e.g., ‘TORONTO’, ‘DALLAS’, ‘FRANKFURT’, ‘LONDON’, ‘TOKYO’, ‘SYDNEY’). Required when <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> is not provided; there is no default region.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page</span></code> (optional): 1-based page number (default: 1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page_size</span></code> (optional): Number of operator types per page (default: 5, min: 1, max: 10)</p></li>
+</ul>
+<p><strong>Returns</strong>: A paginated object:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">page_size</span></code>, <code class="docutils literal notranslate"><span class="pre">total_items</span></code>, and <code class="docutils literal notranslate"><span class="pre">total_pages</span></code> - Pagination details. If <code class="docutils literal notranslate"><span class="pre">total_pages</span></code> is greater than 1, call the tool again with the next <code class="docutils literal notranslate"><span class="pre">page</span></code> value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> - Dictionary mapping operator types to lists of configuration properties. Each property includes:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: Property name</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code>: Property description</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sdk_config_name</span></code>: The key used in the operator’s configuration</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code>: Property type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">required</span></code>: Whether the property is required</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">default</span></code>: Default value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">accepted_values</span></code>: List of accepted values (if applicable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_value</span></code> and <code class="docutils literal notranslate"><span class="pre">max_value</span></code>: Numeric bounds (if defined)</p></li>
+</ul>
+</li>
+</ul>
+<p>If the flow’s operators can’t be read, the tool returns an object with only an <code class="docutils literal notranslate"><span class="pre">error</span></code> field.</p>
+<p><strong>Availability</strong>: Both stdio and SSE transports (can be disabled with <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p>
+</section>
+<section id="discovery-result-caching">
+<h3>Discovery Result Caching<a class="headerlink" href="#discovery-result-caching" title="Link to this heading">#</a></h3>
+<p>The stage and operator discovery tools cache their results in memory for as long as the server runs. Repeated calls with the same arguments are answered from the cache, and requesting another page of configuration results doesn’t fetch them again. Restart the server to see stages or operators that became available after the first call. To change the number of cached results per tool, or to turn caching off, set <code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_STAGE_CACHE_SIZE</span></code> (see <a class="reference internal" href="mcp_server_setup.html#mcp-execution-settings"><span class="std std-ref">Script Execution Settings</span></a>).</p>
 </section>
 </section>
 <section id="tool-availability">
 <h2>Tool Availability<a class="headerlink" href="#tool-availability" title="Link to this heading">#</a></h2>
-<p>All tools are available in both stdio and SSE transport modes. However, execution and stage discovery tools can be disabled using the <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> flag:</p>
+<p>All tools are available in both stdio and SSE transport modes. Tools that run scripts or connect to your watsonx.data integration instance are registered only when execution tools are enabled, which is the default. Use the <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> flag to turn them off:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -608,23 +779,31 @@ document.write(`
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mcp_version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_version</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_sdk_version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list_resources</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list_resources</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_resource</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_resource</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">manage_session</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">execute_script</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_execution_result</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cancel_execution</span></code></p></td>
 <td><p>Yes</p></td>
 <td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
 </tr>
@@ -644,14 +823,24 @@ document.write(`
 <td><p>Yes</p></td>
 <td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list_available_udi_operators</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list_all_available_operator_configurations_udi</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p><strong>Notes:</strong></p>
 <ul class="simple">
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> to disable execute_script and stage discovery tools (recommended for remote/untrusted deployments)</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> to disable script execution and the stage and operator discovery tools (recommended for remote/untrusted deployments)</p></li>
 <li><p>When execution tools are enabled, authentication is required</p></li>
 <li><p>When execution tools are disabled, authentication is optional</p></li>
+<li><p>Tools marked <em>Requires Auth</em> are registered only when execution tools are enabled, so the server needs credentials at startup to offer them</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">manage_session</span></code> is registered even when execution tools are disabled. Without <code class="docutils literal notranslate"><span class="pre">execute_script</span></code>, no new sessions are created for it to manage.</p></li>
 </ul>
 <p>See <a class="reference internal" href="mcp_server_setup.html#mcp-server-mcp-server-setup"><span class="std std-ref">MCP Server Setup</span></a> for more information on configuration and security.</p>
 </section>
@@ -707,22 +896,29 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#version-tools">Version Tools</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-tools">Resource Tools</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-tools">Execution Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#session-tools">Session Tools</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-discovery-tools-streaming">Stage Discovery Tools (Streaming)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-discovery-tools-batch">Stage Discovery Tools (Batch)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-discovery-tools-udi">Operator Discovery Tools (UDI)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-tools">Available Tools</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#search-sdk-documentation">search_sdk_documentation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-model-reference">get_model_reference</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-mcp-version">get_mcp_version</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-sdk-version">get_sdk_version</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-version">get_version</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-resources">list_resources</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-resource">read_resource</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execute-script">execute_script</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-execution-result">get_execution_result</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cancel-execution">cancel_execution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manage-session">manage_session</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-available-streaming-stages">list_available_streaming_stages</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-all-available-stage-configurations-streaming">list_all_available_stage_configurations_streaming</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-available-batch-stages">list_available_batch_stages</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-all-available-stage-configurations-batch">list_all_available_stage_configurations_batch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-available-udi-operators">list_available_udi_operators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#list-all-available-operator-configurations-udi">list_all_available_operator_configurations_udi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discovery-result-caching">Discovery Result Caching</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-availability">Tool Availability</a></li>

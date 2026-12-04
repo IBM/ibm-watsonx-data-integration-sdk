@@ -184,6 +184,7 @@
 <li class="toctree-l2"><a class="reference internal" href="chapters/03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="chapters/03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="chapters/03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapters/03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="chapters/04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -221,6 +222,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="chapters/05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="chapters/05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="chapters/05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="chapters/05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="chapters/05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="chapters/05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="chapters/05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -244,6 +256,8 @@
 <li class="toctree-l3"><a class="reference internal" href="chapters/06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="chapters/06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="chapters/06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapters/06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="chapters/06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -421,6 +435,11 @@ document.write(`
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.cpd_models.api_key_model"><code class="xref">ibm_watsonx_data_integration.cpd_models.api_key_model</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.cpd_models.asset_model"><code class="xref">ibm_watsonx_data_integration.cpd_models.asset_model</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
@@ -437,6 +456,11 @@ document.write(`
        <td></td>
        <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.cpd_models.parameter_set_model"><code class="xref">ibm_watsonx_data_integration.cpd_models.parameter_set_model</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.cpd_models.policy_model"><code class="xref">ibm_watsonx_data_integration.cpd_models.policy_model</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
@@ -541,6 +565,11 @@ document.write(`
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.flow_composer_extended"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.flow_composer_extended</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.import_response_model"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.import_response_model</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
@@ -561,12 +590,27 @@ document.write(`
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.serialization_helpers"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.serialization_helpers</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.address_verification"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.address_verification</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.aggregator"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.aggregator</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.alloydb_postgresql"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.alloydb_postgresql</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.amazon_dynamodb"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.amazon_dynamodb</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
@@ -606,6 +650,11 @@ document.write(`
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.aws_databricks"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.aws_databricks</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.azure_blob_storage"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.azure_blob_storage</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
@@ -617,6 +666,11 @@ document.write(`
        <td></td>
        <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.azure_databricks"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.azure_databricks</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.azure_fabric_warehouse"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.azure_fabric_warehouse</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
@@ -687,6 +741,11 @@ document.write(`
        <td></td>
        <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.checksum"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.checksum</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.clickhouse"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.clickhouse</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
@@ -802,6 +861,11 @@ document.write(`
        <td></td>
        <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.difference"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.difference</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.distributed_transaction"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.distributed_transaction</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
@@ -1006,6 +1070,21 @@ document.write(`
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.microsoft_dynamics_365"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.microsoft_dynamics_365</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.microsoft_sharepoint"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.microsoft_sharepoint</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.microsoft_sharepoint_files"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.microsoft_sharepoint_files</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.minio"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.minio</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
@@ -1062,6 +1141,11 @@ document.write(`
        <td></td>
        <td>&#160;&#160;&#160;
        <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.one_source_match"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.one_source_match</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="api/models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.opensearch_ibmcloud"><code class="xref">ibm_watsonx_data_integration.services.datastage.models.stage_models.opensearch_ibmcloud</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>

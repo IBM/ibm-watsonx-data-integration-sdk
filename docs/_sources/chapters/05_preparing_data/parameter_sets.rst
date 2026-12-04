@@ -238,10 +238,8 @@ Alternatively, you can initialize value sets directly when creating a parameter 
     ...     ]
     ... )
 
-You can choose which value set you want a job to use by :ref:`editing the job's runtime settings <projects__jobs__editing_a_batch_job>`.
-
-.. note::
-    In the UI, there is a way to choose a value set for a flow, but this is not yet implemented in the SDK.
+You can choose which value set a job always uses by :ref:`editing the job's runtime settings <projects__jobs__editing_a_batch_job>`.
+To select a value set for a single run without changing the job definition, see :ref:`per-run value set selection <projects__jobs__starting_a_job>`.
 
 
 .. _preparing_data__parameter_sets__adding_local_parameters:
@@ -279,7 +277,7 @@ Using Local Parameters and Parameter Sets
 In the UI, you can use a Parameter Set in a flow by navigating to **Flow parameters -> Parameter sets -> Add parameter sets** and choosing the desired parameter set from the list.
 
 .. image:: /_static/images/parameter_sets/use_paramset.png
-   :alt: Screenshot of the Connection deletion in the UI
+   :alt: Screenshot of using a parameter set in the UI
    :align: center
    :width: 100%
 

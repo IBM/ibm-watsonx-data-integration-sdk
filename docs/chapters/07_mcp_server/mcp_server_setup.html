@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -360,7 +374,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-register-with-your-ai-client">Step 2 — Register with Your AI Client</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bob-vs-code">Bob (VS Code)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bob">Bob</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#claude-desktop">Claude Desktop</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#codex-openai">Codex (OpenAI)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#github-copilot-in-visual-studio-code">GitHub Copilot in Visual Studio Code</a></li>
@@ -374,8 +388,10 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-usage">Advanced Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-version-matching">Documentation Version Matching</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offline-documentation-mode">Offline Documentation Mode</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cache-management">Cache Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#script-execution-settings">Script Execution Settings</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-sse-transport">HTTP/SSE Transport</a></li>
 </ul>
 </li>
@@ -419,7 +435,7 @@ running inside your AI coding assistant. The process has two independent parts:<
 </li>
 <li><p><a class="reference internal" href="#step-2-register-with-your-ai-client" id="id11">Step 2 — Register with Your AI Client</a></p>
 <ul>
-<li><p><a class="reference internal" href="#bob-vs-code" id="id12">Bob (VS Code)</a></p></li>
+<li><p><a class="reference internal" href="#bob" id="id12">Bob</a></p></li>
 <li><p><a class="reference internal" href="#claude-desktop" id="id13">Claude Desktop</a></p></li>
 <li><p><a class="reference internal" href="#codex-openai" id="id14">Codex (OpenAI)</a></p></li>
 <li><p><a class="reference internal" href="#github-copilot-in-visual-studio-code" id="id15">GitHub Copilot in Visual Studio Code</a></p></li>
@@ -435,12 +451,14 @@ running inside your AI coding assistant. The process has two independent parts:<
 </li>
 <li><p><a class="reference internal" href="#advanced-usage" id="id21">Advanced Usage</a></p>
 <ul>
-<li><p><a class="reference internal" href="#offline-documentation-mode" id="id22">Offline Documentation Mode</a></p></li>
-<li><p><a class="reference internal" href="#cache-management" id="id23">Cache Management</a></p></li>
-<li><p><a class="reference internal" href="#http-sse-transport" id="id24">HTTP/SSE Transport</a></p></li>
+<li><p><a class="reference internal" href="#documentation-version-matching" id="id22">Documentation Version Matching</a></p></li>
+<li><p><a class="reference internal" href="#offline-documentation-mode" id="id23">Offline Documentation Mode</a></p></li>
+<li><p><a class="reference internal" href="#cache-management" id="id24">Cache Management</a></p></li>
+<li><p><a class="reference internal" href="#script-execution-settings" id="id25">Script Execution Settings</a></p></li>
+<li><p><a class="reference internal" href="#http-sse-transport" id="id26">HTTP/SSE Transport</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#tool-availability" id="id25">Tool Availability</a></p></li>
+<li><p><a class="reference internal" href="#tool-availability" id="id27">Tool Availability</a></p></li>
 </ul>
 </nav>
 <hr class="docutils" />
@@ -449,6 +467,9 @@ running inside your AI coding assistant. The process has two independent parts:<
 <ul class="simple">
 <li><p><strong>Python</strong>: 3.11–3.12 (3.12 recommended)</p></li>
 <li><p><strong>uv</strong> (recommended) <em>or</em> any Python 3.11/3.12 virtual environment</p></li>
+<li><p><strong>IBM watsonx.data Integration SDK</strong>: 2.0.0 or later. It’s installed automatically
+with the server, and its version determines which documentation the server uses
+(see <a class="reference internal" href="#mcp-docs-version-matching"><span class="std std-ref">Documentation Version Matching</span></a>).</p></li>
 </ul>
 </section>
 <hr class="docutils" />
@@ -513,13 +534,19 @@ MCP Server for IBM watsonx.data Integration
 options:
   -h, --help            show this help message and exit
   --clear-cache         Clear all cached documentation before starting
+                        (resources_cache/ and docs/)
   --disable-execution-tools
                         Disable execute_script and stage discovery tools
+                        (useful for remote/SSE deployments)
   --transport {stdio,sse}
-                        Transport protocol to use (default: stdio)
-  --host HOST           Host to bind to when using SSE transport (default: 0.0.0.0)
-  --port PORT           Port to bind to when using SSE transport (default: 8000)
-  --use-local-docs      Use bundled local HTML docs instead of live documentation
+                        Transport protocol to use (default: stdio). Use &#39;sse&#39;
+                        for HTTP/SSE server.
+  --host HOST           Host to bind to when using SSE transport (default:
+                        0.0.0.0). Has no effect with stdio transport.
+  --port PORT           Port to bind to when using SSE transport (default:
+                        8000). Has no effect with stdio transport.
+  --use-local-docs      Use bundled local HTML docs instead of retrieving
+                        documentation live.
 </pre></div>
 </div>
 <hr class="docutils" />
@@ -700,13 +727,17 @@ above:</p>
 <span id="step2-client-setup"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">Step 2 — Register with Your AI Client</a><a class="headerlink" href="#step-2-register-with-your-ai-client" title="Link to this heading">#</a></h2>
 <p>Each AI client has a different mechanism for registering MCP servers. Follow the
 section that matches your client.</p>
-<section id="bob-vs-code">
-<span id="client-bob"></span><h3><a class="toc-backref" href="#id12" role="doc-backlink">Bob (VS Code)</a><a class="headerlink" href="#bob-vs-code" title="Link to this heading">#</a></h3>
-<p>Bob is the IBM AI coding assistant that runs inside Visual Studio Code. MCP servers
-are managed from the <strong>MCP</strong> section of Bob’s settings panel.</p>
+<section id="bob">
+<span id="client-bob"></span><h3><a class="toc-backref" href="#id12" role="doc-backlink">Bob</a><a class="headerlink" href="#bob" title="Link to this heading">#</a></h3>
+<p>Bob is the IBM AI coding IDE, built on top of VS Code. It is a separate application,
+not a VS Code extension, so a standard VS Code installation does not include Bob.
+Download and install IBM Bob on the machine where you want to use it. Each user needs
+their own Bob installation. MCP servers are managed from the <strong>MCP</strong> section of Bob’s
+settings panel.</p>
 <p><strong>Steps:</strong></p>
 <ol class="arabic simple">
-<li><p>Open VS Code and click the <strong>Bob</strong> icon in the activity bar.</p></li>
+<li><p>Download and install IBM Bob, then open Bob and click the <strong>Bob</strong> icon in the
+activity bar.</p></li>
 <li><p>Click the <strong>Settings</strong> (⚙️ gear icon) to open Bob’s settings.</p></li>
 <li><p>Scroll to the <strong>MCP</strong> section.</p></li>
 <li><p>Click the <strong>+</strong> (plus) button in the bottom-right of the MCP server list to add a
@@ -721,7 +752,7 @@ new server.</p></li>
 <li><p>Add your chosen server entry from <a class="reference internal" href="#config-blocks-stdio"><span class="std std-ref">stdio Configurations (local clients)</span></a> into the
 <code class="docutils literal notranslate"><span class="pre">&quot;mcpServers&quot;</span></code> object and <strong>save</strong> the file.</p></li>
 <li><p>Click the <strong>↺</strong> (refresh) button next to the <strong>+</strong> to reload the server list.
-The new server should appear immediately — no VS Code restart required.</p></li>
+The new server should appear immediately — no Bob restart required.</p></li>
 </ol>
 <p><strong>Example</strong> <code class="docutils literal notranslate"><span class="pre">mcp.json</span></code> <strong>after edit:</strong></p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
@@ -850,7 +881,7 @@ of <code class="docutils literal notranslate"><span class="pre">WATSONX_API_KEY<
 <p>VS Code supports MCP servers natively from version 1.99 onward.</p>
 <p><strong>Steps:</strong></p>
 <ol class="arabic">
-<li><p>Open VS Code and open the <strong>GitHub Copilot</strong> panel (<code class="docutils literal notranslate"><span class="pre">⌃⌘I</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+Alt+I</span></code>).</p></li>
+<li><p>Open VS Code and access the <strong>GitHub Copilot</strong> panel (<code class="docutils literal notranslate"><span class="pre">⌃⌘I</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+Alt+I</span></code>).</p></li>
 <li><p>Click the <strong>Settings</strong> (⚙️ gear icon) in the Copilot panel header.</p></li>
 <li><p>Go to the <strong>MCP Servers</strong> tab.</p></li>
 <li><p>Click the <strong>+</strong> button to add a new server.</p></li>
@@ -904,6 +935,10 @@ finished initialising and is ready to accept requests:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[INFO] Documentation bootstrap complete
 </pre></div>
 </div>
+<p>Before this line, the server logs which documentation source it selected, for
+example <code class="docutils literal notranslate"><span class="pre">Using</span> <span class="pre">live</span> <span class="pre">docs</span> <span class="pre">(version</span> <span class="pre">2.1.0)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Using</span> <span class="pre">local</span> <span class="pre">docs</span> <span class="pre">(version</span> <span class="pre">2.1.0)</span> <span class="pre">from</span> <span class="pre">&lt;path&gt;</span></code>. See
+<a class="reference internal" href="#mcp-docs-version-matching"><span class="std std-ref">Documentation Version Matching</span></a>.</p>
 <p>If you do not see this message, check the client’s MCP logs or developer console for
 error output.</p>
 </section>
@@ -931,8 +966,10 @@ configuration blocks in <a class="reference internal" href="#config-blocks-stdio
 <a class="reference internal" href="../03_getting_started_and_tutorials/authentication.html#getting-started-and-tutorials-authentication"><span class="std std-ref">Authentication</span></a>.</p>
 </div>
 <p><strong>Region selection:</strong></p>
-<p>The server defaults to the Toronto region. The AI assistant can ask you to specify
-a different region when needed. Available regions (<code class="docutils literal notranslate"><span class="pre">IBMCloudRegion</span></code> enum):</p>
+<p>There is no default region. The server’s best practices instruct your AI assistant
+to ask which region your instance is in before it runs code against a SaaS
+deployment. The assistant then passes the region to tools as <code class="docutils literal notranslate"><span class="pre">region_name</span></code>, or
+passes <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> instead. Available regions (<code class="docutils literal notranslate"><span class="pre">IBMCloudRegion</span></code> enum):</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 25.0%" />
@@ -945,7 +982,7 @@ a different region when needed. Available regions (<code class="docutils literal
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TORONTO</span></code></p></td>
-<td><p>Toronto, Canada <em>(default)</em></p></td>
+<td><p>Toronto, Canada</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DALLAS</span></code></p></td>
 <td><p>Dallas, USA</p></td>
@@ -1039,24 +1076,54 @@ properly instead of disabling SSL verification.</p>
 <hr class="docutils" />
 <section id="advanced-usage">
 <h2><a class="toc-backref" href="#id21" role="doc-backlink">Advanced Usage</a><a class="headerlink" href="#advanced-usage" title="Link to this heading">#</a></h2>
+<section id="documentation-version-matching">
+<span id="mcp-docs-version-matching"></span><h3><a class="toc-backref" href="#id22" role="doc-backlink">Documentation Version Matching</a><a class="headerlink" href="#documentation-version-matching" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">search_sdk_documentation</span></code> and <code class="docutils literal notranslate"><span class="pre">get_model_reference</span></code> tools answer from
+documentation that matches the SDK version installed with the server. At startup,
+the server picks its documentation source in this order:</p>
+<ol class="arabic simple">
+<li><p>If the live documentation site is reachable and documents the same major and
+minor version as the installed SDK, the server uses the live documentation.</p></li>
+<li><p>Otherwise, it uses the bundled documentation for the installed SDK’s major and
+minor version. The package bundles documentation for recent SDK versions (for
+example, 2.0.x and 2.1.x).</p></li>
+<li><p>If no bundled documentation matches, it uses the most recent bundled version and
+logs a warning.</p></li>
+</ol>
+<p>When the selected documentation version changes between runs (for example, after an
+SDK upgrade), the server rebuilds its documentation cache automatically. If no
+documentation is available at all, the documentation tools return an error message
+instead of results.</p>
+</section>
 <section id="offline-documentation-mode">
-<h3><a class="toc-backref" href="#id22" role="doc-backlink">Offline Documentation Mode</a><a class="headerlink" href="#offline-documentation-mode" title="Link to this heading">#</a></h3>
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">Offline Documentation Mode</a><a class="headerlink" href="#offline-documentation-mode" title="Link to this heading">#</a></h3>
 <p>If your environment cannot reach GitHub Pages, start the server with
-<code class="docutils literal notranslate"><span class="pre">--use-local-docs</span></code>. The server reads bundled HTML files, converts them to cached
-markdown, and builds a LanceDB index locally.</p>
+<code class="docutils literal notranslate"><span class="pre">--use-local-docs</span></code>. The server skips the live site, selects the bundled
+documentation that matches the installed SDK version (see
+<a class="reference internal" href="#mcp-docs-version-matching"><span class="std std-ref">Documentation Version Matching</span></a>), converts it to cached markdown, and builds a
+LanceDB index locally.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>data-intg-mcp<span class="w"> </span>--use-local-docs
 </pre></div>
 </div>
+<p>Without this flag, the server still falls back to the bundled documentation when the
+live site can’t be reached.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>Bundled docs may lag behind the live site. Re-publish the package periodically
-to keep the bundled copy current.</p>
+<p>Bundled docs are a snapshot taken when the package was built. Upgrade the
+<code class="docutils literal notranslate"><span class="pre">ibm_watsonx_data_integration_mcp</span></code> package to get newer bundled docs.</p>
 </div>
 </section>
 <section id="cache-management">
-<h3><a class="toc-backref" href="#id23" role="doc-backlink">Cache Management</a><a class="headerlink" href="#cache-management" title="Link to this heading">#</a></h3>
-<p>The server caches documentation in a local vector database. Clear the cache when you
-need to refresh documentation or troubleshoot retrieval issues:</p>
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">Cache Management</a><a class="headerlink" href="#cache-management" title="Link to this heading">#</a></h3>
+<p>The server keeps its documentation cache, saved session variables, and script
+execution records in a local cache directory:</p>
+<ul class="simple">
+<li><p><strong>macOS / Linux</strong>: <code class="docutils literal notranslate"><span class="pre">~/.cache/data-intg-mcp</span></code></p></li>
+<li><p><strong>Windows</strong>: <code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\AppData\Local\data-intg-mcp\cache</span></code></p></li>
+<li><p><strong>If XDG_CACHE_HOME is set</strong> (any OS): <code class="docutils literal notranslate"><span class="pre">$XDG_CACHE_HOME/data-intg-mcp</span></code></p></li>
+</ul>
+<p>Clear the cache when you need to refresh documentation or troubleshoot retrieval
+issues:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>data-intg-mcp<span class="w"> </span>--clear-cache
 </pre></div>
 </div>
@@ -1065,10 +1132,89 @@ need to refresh documentation or troubleshoot retrieval issues:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">resources_cache/</span></code> — Cached documentation files</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">raw_resource_html/</span></code> — Raw HTML files</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lance_db/</span></code> — LanceDB vector database</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">session_states/</span></code> — Saved session variables and script execution records</p></li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">--clear-cache</span></code> deletes the saved variables of every <code class="docutils literal notranslate"><span class="pre">execute_script</span></code>
+session. If <code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_STORE_DIR</span></code> points to a custom directory, the
+execution records there are deleted too.</p>
+</div>
+</section>
+<section id="script-execution-settings">
+<span id="mcp-execution-settings"></span><h3><a class="toc-backref" href="#id25" role="doc-backlink">Script Execution Settings</a><a class="headerlink" href="#script-execution-settings" title="Link to this heading">#</a></h3>
+<p>These optional environment variables control script execution and stage discovery.
+Set them in the <code class="docutils literal notranslate"><span class="pre">env</span></code> block of your client configuration (stdio) or in the
+server’s environment (SSE). Out-of-range values are adjusted to the nearest allowed
+value, and values that aren’t integers are ignored.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 20.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Default (allowed range)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_SUBPROCESS_TIMEOUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">600</span></code> (min <code class="docutils literal notranslate"><span class="pre">10</span></code>)</p></td>
+<td><p>Maximum run time of a script, in seconds. A script that runs longer ends
+with status <code class="docutils literal notranslate"><span class="pre">timeout</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_POLL_BUDGET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code> (<code class="docutils literal notranslate"><span class="pre">5</span></code> to <code class="docutils literal notranslate"><span class="pre">58</span></code>)</p></td>
+<td><p>How long, in seconds, <code class="docutils literal notranslate"><span class="pre">execute_script</span></code> and <code class="docutils literal notranslate"><span class="pre">get_execution_result</span></code> wait
+for a script to finish before returning <code class="docutils literal notranslate"><span class="pre">running</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_MAX_CONCURRENT_EXECUTIONS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code> (min <code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></td>
+<td><p>Maximum number of scripts running at once across all sessions. Calls beyond
+the limit return <code class="docutils literal notranslate"><span class="pre">rejected</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_VIEW_GRACE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code> (min <code class="docutils literal notranslate"><span class="pre">30</span></code>)</p></td>
+<td><p>Seconds after a finished result is first returned before it can be removed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_MAX_UNVIEWED_RETENTION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">86400</span></code> (min <code class="docutils literal notranslate"><span class="pre">300</span></code>)</p></td>
+<td><p>Seconds after a script finishes before a result that was never retrieved
+can be removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_MAX_RETAINED_EXECUTIONS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500</span></code> (min <code class="docutils literal notranslate"><span class="pre">10</span></code>)</p></td>
+<td><p>Number of stored execution records that triggers cleanup. When it’s
+exceeded, the server removes results that can be removed, then the oldest
+finished results, starting with ones that were already retrieved.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_OUTPUT_RESPONSE_BUDGET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">65536</span></code> (min <code class="docutils literal notranslate"><span class="pre">1024</span></code>)</p></td>
+<td><p>Maximum bytes of script output returned in one response. Larger output is
+paged.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_MAX_CAPTURE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">104857600</span></code> (min <code class="docutils literal notranslate"><span class="pre">65536</span></code>)</p></td>
+<td><p>Maximum bytes of output kept per script. Output beyond the limit is
+dropped, and <code class="docutils literal notranslate"><span class="pre">capture_capped</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_STAGE_CACHE_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">128</span></code> (min <code class="docutils literal notranslate"><span class="pre">0</span></code>)</p></td>
+<td><p>Maximum number of cached results per stage or operator discovery tool.
+<code class="docutils literal notranslate"><span class="pre">0</span></code> turns caching off.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA_INTG_MCP_STORE_DIR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">session_states</span></code> in the cache directory</p></td>
+<td><p>Directory for script execution records.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="http-sse-transport">
-<span id="id1"></span><h3><a class="toc-backref" href="#id24" role="doc-backlink">HTTP/SSE Transport</a><a class="headerlink" href="#http-sse-transport" title="Link to this heading">#</a></h3>
+<span id="id1"></span><h3><a class="toc-backref" href="#id26" role="doc-backlink">HTTP/SSE Transport</a><a class="headerlink" href="#http-sse-transport" title="Link to this heading">#</a></h3>
 <p>The default <code class="docutils literal notranslate"><span class="pre">stdio</span></code> transport starts the server as a child process of your client.
 Use <code class="docutils literal notranslate"><span class="pre">sse</span></code> transport to run the server as a standalone HTTP service accessible over
 the network:</p>
@@ -1083,8 +1229,8 @@ data-intg-mcp<span class="w"> </span>--transport<span class="w"> </span>sse<span
 </section>
 </section>
 <section id="tool-availability">
-<h2><a class="toc-backref" href="#id25" role="doc-backlink">Tool Availability</a><a class="headerlink" href="#tool-availability" title="Link to this heading">#</a></h2>
-<p>All tools are available in both stdio and SSE transport modes. However, execution and stage discovery tools can be disabled using the <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> flag:</p>
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">Tool Availability</a><a class="headerlink" href="#tool-availability" title="Link to this heading">#</a></h2>
+<p>All tools are available in both stdio and SSE transport modes. Tools that run scripts or connect to your watsonx.data integration instance are registered only when execution tools are enabled, which is the default. Use the <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> flag to turn them off:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -1106,23 +1252,31 @@ data-intg-mcp<span class="w"> </span>--transport<span class="w"> </span>sse<span
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_mcp_version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_version</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_sdk_version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list_resources</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list_resources</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read_resource</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_resource</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">manage_session</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">execute_script</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_execution_result</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cancel_execution</span></code></p></td>
 <td><p>Yes</p></td>
 <td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
 </tr>
@@ -1142,25 +1296,42 @@ data-intg-mcp<span class="w"> </span>--transport<span class="w"> </span>sse<span
 <td><p>Yes</p></td>
 <td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list_available_udi_operators</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list_all_available_operator_configurations_udi</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes (via <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code>)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p><strong>Notes:</strong></p>
 <ul class="simple">
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> to disable execute_script and stage discovery tools (recommended for remote/untrusted deployments)</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> to disable script execution and the stage and operator discovery tools (recommended for remote/untrusted deployments)</p></li>
 <li><p>When execution tools are enabled, authentication is required</p></li>
 <li><p>When execution tools are disabled, authentication is optional</p></li>
+<li><p>Tools marked <em>Requires Auth</em> are registered only when execution tools are enabled, so the server needs credentials at startup to offer them</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">manage_session</span></code> is registered even when execution tools are disabled. Without <code class="docutils literal notranslate"><span class="pre">execute_script</span></code>, no new sessions are created for it to manage.</p></li>
 </ul>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p><strong>Security notes for SSE deployments:</strong></p>
 <ul class="simple">
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> to disable execute_script and stage discovery
-tools (strongly recommended for shared or untrusted environments).</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code> to disable script execution and the stage and
+operator discovery tools (strongly recommended for shared or untrusted
+environments).</p></li>
 <li><p>When execution tools are enabled, authentication is required.</p></li>
 <li><p>When execution tools are disabled, authentication is optional.</p></li>
 <li><p>Environment variables must be set on the server host, not in client config.</p></li>
 <li><p>Apply network-level access controls when exposing the server over HTTP.</p></li>
+<li><p>Script sessions are identified only by their <code class="docutils literal notranslate"><span class="pre">session_id</span></code>. On a shared
+server, any connected client can list session IDs with <code class="docutils literal notranslate"><span class="pre">manage_session</span></code> and
+can inspect, clear, or run scripts in another client’s session, including any
+saved <code class="docutils literal notranslate"><span class="pre">auth</span></code> or <code class="docutils literal notranslate"><span class="pre">platform</span></code> objects.</p></li>
+<li><p>Saved session variables are stored on the server host, in the cache directory
+described in Cache Management.</p></li>
 </ul>
 </div>
 <p>Configure a remote MCP client to connect to the SSE server:</p>
@@ -1195,13 +1366,15 @@ tools (strongly recommended for shared or untrusted environments).</p></li>
 <td><p>Port to bind (SSE only, default: <code class="docutils literal notranslate"><span class="pre">8000</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--disable-execution-tools</span></code></p></td>
-<td><p>Disable <code class="docutils literal notranslate"><span class="pre">execute_script</span></code> and stage discovery tools</p></td>
+<td><p>Disable <code class="docutils literal notranslate"><span class="pre">execute_script</span></code>, <code class="docutils literal notranslate"><span class="pre">get_execution_result</span></code>, <code class="docutils literal notranslate"><span class="pre">cancel_execution</span></code>,
+and the stage and operator discovery tools</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--clear-cache</span></code></p></td>
-<td><p>Clear all cached documentation before starting</p></td>
+<td><p>Clear cached documentation and saved session state before starting</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--use-local-docs</span></code></p></td>
-<td><p>Use bundled local HTML docs instead of live documentation</p></td>
+<td><p>Use the bundled docs that match the installed SDK version instead of live
+documentation</p></td>
 </tr>
 </tbody>
 </table>
@@ -1268,7 +1441,7 @@ tools (strongly recommended for shared or untrusted environments).</p></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-register-with-your-ai-client">Step 2 — Register with Your AI Client</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bob-vs-code">Bob (VS Code)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bob">Bob</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#claude-desktop">Claude Desktop</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#codex-openai">Codex (OpenAI)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#github-copilot-in-visual-studio-code">GitHub Copilot in Visual Studio Code</a></li>
@@ -1282,8 +1455,10 @@ tools (strongly recommended for shared or untrusted environments).</p></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-usage">Advanced Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-version-matching">Documentation Version Matching</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offline-documentation-mode">Offline Documentation Mode</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cache-management">Cache Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#script-execution-settings">Script Execution Settings</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-sse-transport">HTTP/SSE Transport</a></li>
 </ul>
 </li>

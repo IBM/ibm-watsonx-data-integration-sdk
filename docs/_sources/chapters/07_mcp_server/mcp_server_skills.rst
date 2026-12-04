@@ -14,6 +14,7 @@ The MCP server includes the following skills:
 - **project** - Project creation, listing, and management
 - **batch-flows** - Building, configuring, and running batch flows
 - **streaming-flows** - Building, configuring, and running streaming flows
+- **create-udi-flow** - Building, configuring, and running UDI (Unstructured Data Integration) flows
 - **jobs-and-job-runs** - Job creation, execution, and monitoring
 
 Available Skills
@@ -30,6 +31,7 @@ platform
 
 - Mandatory startup sequence (reading best practices before any code generation)
 - Authentication patterns for SaaS (IAM) and On-Premises (CP4D) deployments
+- SaaS URL consistency: the ``base_auth_url`` passed to ``IAMAuthenticator`` must match the ``base_url`` passed to ``Platform``
 - Platform object initialization
 - Core SDK sequencing rules and order of operations
 - Collection methods for projects, flows, jobs, engines, and environments
@@ -39,7 +41,7 @@ platform
 
 **Key Guidance**: This skill emphasizes that code examples are non-authoritative and serve only to illustrate patterns and ordering. All identifiers (methods, fields, enums, types) must be confirmed via ``search_sdk_documentation`` (primary) or ``get_model_reference`` (fallback).
 
-**Typical Usage**: AI assistants load this skill first to understand general SDK patterns, then load the appropriate specialized skill (project, batch-flows, streaming-flows, or jobs-and-job-runs) based on the specific task.
+**Typical Usage**: AI assistants load this skill first to understand general SDK patterns, then load the appropriate specialized skill (project, batch-flows, streaming-flows, create-udi-flow, or jobs-and-job-runs) based on the specific task.
 
 project
 ~~~~~~~
@@ -75,7 +77,10 @@ batch-flows
 - Available batch stages (150+ stages)
 - Stage configuration with accepted values
 - Connecting stages with links
+- Link types: primary, reject, and reference
 - Schema definitions and reuse
+- Setting schema field properties (such as ``length`` and ``source``) as keyword arguments to ``add_field``
+- Subflows (reusable and local), including their required entry and exit nodes, local parameters, and parameter sets
 - Flow compilation before job creation
 - Job creation and execution
 
@@ -94,15 +99,35 @@ streaming-flows
 - Getting stage configurations in manageable batches
 - Connecting stages in various patterns (basic, chaining, fan-out, Stream Selector)
 - Flow validation before job creation
+- Auditing every configured value against the stage discovery output before creating a job, because passing validation doesn't mean the flow is ready to run
 - Working in engineless mode when no engine is available
 - Error handling and error stage configuration
+
+create-udi-flow
+~~~~~~~~~~~~~~~
+
+**URI**: ``skill://create-udi-flow/SKILL.md``
+
+**Description**: Complete workflow for creating UDI (Unstructured Data Integration) flows, including operator discovery, configuration, operator chaining, and job creation.
+
+**What It Covers**:
+
+- Key differences between UDI flows and batch or streaming flows
+- Creating UDI flows and always retrieving them by ``flow_id``
+- Operator discovery using the ``list_available_udi_operators`` and ``list_all_available_operator_configurations_udi`` MCP tools, requesting configurations for five or fewer operator types per call
+- Configuring operators with the ``sdk_config_name`` values returned by discovery, including connection-based operators
+- Typical RAG pipeline operator ordering (ingest, extract, chunk, embed, and store in a vector database)
+- PII redaction pipelines
+- Common pitfalls, such as creating a second flow after using one for discovery or guessing operator type names
+
+For more information about UDI flows and operators in the SDK, see :ref:`preparing_data__udi`.
 
 jobs-and-job-runs
 ~~~~~~~~~~~~~~~~~
 
 **URI**: ``skill://jobs-and-job-runs/SKILL.md``
 
-**Description**: Creating, managing, and monitoring jobs and job runs in IBM watsonx.data integration.
+**Description**: Creating, managing, and monitoring jobs and job runs in IBM watsonx.data Integration.
 
 **What It Covers**:
 
@@ -124,7 +149,7 @@ How Skills Work
 Skills are installed server-side and automatically loaded by AI assistants based on the task you're working on. You don't need to install or configure skills manually - the AI assistant will:
 
 1. Start with the **platform** skill to understand general SDK patterns and mandatory startup sequence
-2. Load the appropriate specialized skill (**project**, **batch-flows**, **streaming-flows**, or **jobs-and-job-runs**) based on your task
+2. Load the appropriate specialized skill (**project**, **batch-flows**, **streaming-flows**, **create-udi-flow**, or **jobs-and-job-runs**) based on your task
 3. Use the guidance in these skills to generate correct SDK code
 4. Follow the recommended workflows and best practices
 5. Verify all code against SDK documentation using ``search_sdk_documentation`` and ``get_model_reference`` tools
@@ -146,13 +171,13 @@ In addition to skills, the MCP server provides best practices resources that con
   - Common invalid patterns to avoid
   - Forbidden patterns (never use underscore-prefixed private APIs)
   - Code generation best practices
-  - MCP server usage patterns
+  - MCP server usage patterns, including session state persistence and polling long-running scripts
   - Quick reference and troubleshooting
 
 Intent Document Resources
 --------------------------
 
-The MCP server provides intent document templates that enable a structured, requirements-first approach to flow creation. Intent documents are **MANDATORY** when creating batch or streaming flows - they must be generated and approved before any code is written.
+The MCP server provides intent document templates that enable a structured, requirements-first approach to flow creation. Intent documents are **MANDATORY** when creating batch, streaming, or UDI flows - they must be generated and approved before any code is written.
 
 What Are Intent Documents?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -209,6 +234,20 @@ Available Intent Resources
   - Complete stage configurations with accepted values
   - Connection map for all stage connections
   - Error handling configuration
+  - Validation strategy, including a pre-job configuration audit checklist
+
+``intent://udi-flow``
+  Template and instructions for UDI flow intent documents. Includes:
+
+  - Flow overview and business purpose
+  - Data sources (ingest operators)
+  - Processing operators
+  - Data destinations, such as a vector database
+  - Flow topology diagram
+  - Operator discovery results (from MCP tools)
+  - Operator configuration details
+  - Features and schema for vector database storage and filtering
+  - Job configuration
   - Validation strategy
 
 Workflow for Flow Creation
@@ -216,7 +255,7 @@ Workflow for Flow Creation
 
 The intent document workflow is **NON-NEGOTIABLE** for all flow creation:
 
-1. **Read Intent Resource**: AI assistant reads the appropriate intent resource (``intent://batch-flow`` or ``intent://streaming-flow``)
+1. **Read Intent Resource**: AI assistant reads the appropriate intent resource (``intent://batch-flow``, ``intent://streaming-flow``, or ``intent://udi-flow``)
 2. **Generate Intent Document**: AI assistant generates a complete intent document following the template
 3. **Include Mermaid Diagram**: Every intent document MUST include a Mermaid diagram showing the complete flow topology (this is MANDATORY)
 4. **Present for Review**: AI assistant presents the intent document to you for review and approval

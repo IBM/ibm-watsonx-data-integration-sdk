@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../chapters/03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../chapters/03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../chapters/03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapters/03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../chapters/05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../chapters/05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../chapters/05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../chapters/05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../chapters/05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../chapters/05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../chapters/05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../chapters/06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../chapters/06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../chapters/06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapters/06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../chapters/06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -361,11 +375,12 @@ In this API reference doc, you’ll find a complete breakdown of all classes, pr
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.account_model">Account</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.account_model_aws">Account Aws</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.account_owner_model">Account Owner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.api_key_model">Api Key</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.asset_model">Asset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.common.auth">Authentication</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#batch-comments">Batch Comments</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#batch-components">Batch Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.amazon_postgresql">Batch Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.stage_models.alloydb_postgresql">Batch Connectors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.schema.data_definition">Batch Data Definition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.flow.batch_flow">Batch Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.codegen.python_generator">Batch Generator</a></li>
@@ -385,6 +400,7 @@ In this API reference doc, you’ll find a complete breakdown of all classes, pr
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.streamsets.models.engine_model">Engine</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.streamsets.models.engine_version">Engine Version</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.streamsets.models.environment_model">Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.flow_composer_extended">Flow Composer Extended</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#hierarchical-data-stage">Hierarchical Data Stage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.common.retry">HTTP Retry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.import_response_model">Import Response</a></li>
@@ -398,11 +414,13 @@ In this API reference doc, you’ll find a complete breakdown of all classes, pr
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.pipelines.models.pipeline_facade">Pipeline Facade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.pipelines.models.pipeline_settings_model">Pipeline Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.platform">Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.policy_model">Policy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.project_model">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.project_collaborator_model">Project Collaborator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.project_settings_model">Project Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.role_model">Role</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.role_model_on_prem">Role On Prem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.services.datastage.models.serialization_helpers">Serialization Helpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.service_model">Service</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.service_model_aws">Service Aws</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html#module-ibm_watsonx_data_integration.cpd_models.service_id_model">Service Id</a></li>

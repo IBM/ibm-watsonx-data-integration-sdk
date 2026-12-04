@@ -32,9 +32,9 @@ In the UI, you can create a new project by clicking the **New Project +** button
 To create a new :py:class:`~ibm_watsonx_data_integration.cpd_models.project_model.Project` object using the SDK, use the :py:meth:`Platform.create_project() <ibm_watsonx_data_integration.platform.Platform.create_project>` method.
 
 You must specify the ``name`` attribute.
-Additionally, you can provide optional parameters such as ``description``, ``tags``, ``public``, ``project_context``  and ``project_type``.
+Additionally, you can provide optional parameters such as ``description``, ``tags``, ``public``, ``project_context`` and ``project_type``.
 
-The ``project_context`` parameter accepts either a :py:class:`~ibm_watsonx_data_intergration.cpd_models.project_model.ProjectContext` enum member or a string literal.
+The ``project_context`` parameter accepts either a :py:class:`~ibm_watsonx_data_integration.cpd_models.project_model.ProjectContext` enum member or a string literal.
 
 By default, the ``project_context`` parameter points to :py:attr:`~ibm_watsonx_data_integration.cpd_models.project_model.ProjectContext.DATA_FABRIC`.
 Projects created in the Data Fabric context are visible in Data Fabric and WatsonX contexts, this is not true the other way round.
@@ -42,7 +42,7 @@ Projects created in the Data Fabric context are visible in Data Fabric and Watso
 The ``project_type`` parameter accepts either a :py:class:`~ibm_watsonx_data_integration.cpd_models.project_model.ProjectType` enum member or a string literal:
 
 * :py:attr:`~ibm_watsonx_data_integration.cpd_models.project_model.ProjectType.WATSONX_DATA_FABRIC` (default) - Creates a WatsonX project, used in WatsonX context and Data Fabric context.
-* :py:attr:`~ibm_watsonx_data_integration.cpd_models.project_model.ProjectType.CLOUD_PAK_FOR_DATA` - Creates a classic Cloud Pak for Data project
+* :py:attr:`~ibm_watsonx_data_integration.cpd_models.project_model.ProjectType.CLOUD_PAK_FOR_DATA` - Creates a classic Cloud Pak for Data project.
 
 If you do not pass in a ``project_type`` parameter, the SDK will default to ``ProjectType.WATSONX_DATA_FABRIC``, effectively creating the project within the watsonx view.
 
@@ -290,10 +290,36 @@ This method returns an HTTP response indicating the status of the delete operati
 .. skip: end
 
 
+Force-Deleting a Project
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+In some cases a project may become impossible to delete through the normal path - for example when its
+storage instance has been removed externally, leaving it in a state where
+active-job checks cannot be satisfied.
+In such cases :py:meth:`Platform.delete_project() <ibm_watsonx_data_integration.platform.Platform.delete_project>`
+returns an error and the project cannot be removed via the UI either.
+
+Pass ``force=True`` to bypass these checks and delete the project directly.
+
+.. skip: start 'requires a project in a broken state'
+
+.. code-block:: python
+
+    >>> platform.delete_project(my_project, force=True)
+    <Response [204]>
+
+.. skip: end
+
+.. warning::
+
+    ``force=True`` skips all validations. Only use it when the normal delete fails
+    and the project is confirmed to be in an unrecoverable state.
+
+
 Associating a Service with a Project
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the UI, you can associate a service with a project by navigating to you project -> Manage -> Services & integrations -> Associate service.
+In the UI, you can associate a service with a project by navigating to your project -> Manage -> Services & integrations -> Associate service.
 
 To associate a service with a project via the SDK, use the :py:meth:`Project.associate_service() <ibm_watsonx_data_integration.cpd_models.project_model.Project.associate_service>` method.
 
@@ -302,6 +328,8 @@ If ``compute_type`` is not provided, the SDK infers it automatically from the se
 For unknown service types, the SDK defaults to :py:attr:`~ibm_watsonx_data_integration.cpd_models.service_model.ComputeType.WATSON`.
 This method returns an HTTP response, or ``None`` if the service is already associated with the project.
 
+
+.. skip: start 'service instance names vary across environments'
 
 .. code-block:: python
 
@@ -312,6 +340,8 @@ This method returns an HTTP response, or ``None`` if the service is already asso
     >>> # Or pass compute_type explicitly
     >>> from ibm_watsonx_data_integration.cpd_models.service_model import ComputeType
     >>> my_project.associate_service(service, compute_type=ComputeType.MACHINE_LEARNING)
+
+.. skip: end
 
 
 Viewing Services Associated with a Project
@@ -327,6 +357,8 @@ Each :py:class:`~ibm_watsonx_data_integration.cpd_models.project_model.Compute` 
 :py:meth:`~ibm_watsonx_data_integration.cpd_models.project_model.Compute.get_service` method to retrieve
 the full :py:class:`~ibm_watsonx_data_integration.cpd_models.service_model.Service` object.
 
+
+.. skip: start 'service instance names vary across environments'
 
 .. code-block:: python
 
@@ -345,6 +377,8 @@ the full :py:class:`~ibm_watsonx_data_integration.cpd_models.service_model.Servi
     >>> service
     Service(service_instance_id='...', name='watsonx.ai Runtime-hv')
 
+.. skip: end
+
 
 Dissociating a Service from a Project
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -352,6 +386,9 @@ Dissociating a Service from a Project
 To remove a service from a project, use the :py:meth:`Project.dissociate_service() <ibm_watsonx_data_integration.cpd_models.project_model.Project.dissociate_service>` method.
 It accepts either a :py:class:`~ibm_watsonx_data_integration.cpd_models.service_model.Service` or a
 :py:class:`~ibm_watsonx_data_integration.cpd_models.project_model.Compute` instance.
+
+
+.. skip: start 'service instance names vary across environments'
 
 .. code-block:: python
 
@@ -364,6 +401,8 @@ It accepts either a :py:class:`~ibm_watsonx_data_integration.cpd_models.service_
     >>> service = platform.service_instances.get(name='watsonx.ai Runtime-hv')
     >>> my_project.dissociate_service(service)
     <Response [200]>
+
+.. skip: end
 
 
 .. invisible-code-block: python

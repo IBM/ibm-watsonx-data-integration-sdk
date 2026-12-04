@@ -220,7 +220,7 @@ to declare environment variables that are set in the executable's environment at
 Configuring Exit Codes
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-You can add failure and success codes to the wrapped stage as well but you cannot add both at the same time. If ``all_exit_codes_successful`` is ``True`` (the default), use :py:meth:`~ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_failure_code`.
+You can add failure and success codes to the wrapped stage as well, but you cannot add both at the same time. If ``all_exit_codes_successful`` is ``True`` (the default), use :py:meth:`~ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_failure_code`.
 If it is ``False``, use :py:meth:`~ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_success_code`.
 
 **Failure codes**:
@@ -251,7 +251,7 @@ Generating a Wrapped Stage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Before a wrapped stage can be used in a batch flow, it must be **generated**. Generation compiles the stage's
-configuration into a usable DataStage stage type that the flow editor recognises. This is a separate step
+configuration into a usable DataStage stage type that the flow editor recognizes. This is a separate step
 from saving — updating the asset persists the configuration, but generation is what makes the stage
 available for use in flows.
 

@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Integration Assets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -352,6 +366,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-a-project">Importing a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-a-project">Updating a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deleting-a-project">Deleting a Project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#force-deleting-a-project">Force-Deleting a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#associating-a-service-with-a-project">Associating a Service with a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-services-associated-with-a-project">Viewing Services Associated with a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dissociating-a-service-from-a-project">Dissociating a Service from a Project</a></li>
@@ -388,14 +403,14 @@ document.write(`
 </a>
 <p>To create a new <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.project_model.Project" title="ibm_watsonx_data_integration.cpd_models.project_model.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a> object using the SDK, use the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.platform.Platform.create_project" title="ibm_watsonx_data_integration.platform.Platform.create_project"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Platform.create_project()</span></code></a> method.</p>
 <p>You must specify the <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute.
-Additionally, you can provide optional parameters such as <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">public</span></code>, <code class="docutils literal notranslate"><span class="pre">project_context</span></code>  and <code class="docutils literal notranslate"><span class="pre">project_type</span></code>.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">project_context</span></code> parameter accepts either a <code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectContext</span></code> enum member or a string literal.</p>
+Additionally, you can provide optional parameters such as <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">public</span></code>, <code class="docutils literal notranslate"><span class="pre">project_context</span></code> and <code class="docutils literal notranslate"><span class="pre">project_type</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">project_context</span></code> parameter accepts either a <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.project_model.ProjectContext" title="ibm_watsonx_data_integration.cpd_models.project_model.ProjectContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectContext</span></code></a> enum member or a string literal.</p>
 <p>By default, the <code class="docutils literal notranslate"><span class="pre">project_context</span></code> parameter points to <code class="xref py py-attr docutils literal notranslate"><span class="pre">DATA_FABRIC</span></code>.
 Projects created in the Data Fabric context are visible in Data Fabric and WatsonX contexts, this is not true the other way round.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">project_type</span></code> parameter accepts either a <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.project_model.ProjectType" title="ibm_watsonx_data_integration.cpd_models.project_model.ProjectType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectType</span></code></a> enum member or a string literal:</p>
 <ul class="simple">
 <li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">WATSONX_DATA_FABRIC</span></code> (default) - Creates a WatsonX project, used in WatsonX context and Data Fabric context.</p></li>
-<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">CLOUD_PAK_FOR_DATA</span></code> - Creates a classic Cloud Pak for Data project</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">CLOUD_PAK_FOR_DATA</span></code> - Creates a classic Cloud Pak for Data project.</p></li>
 </ul>
 <p>If you do not pass in a <code class="docutils literal notranslate"><span class="pre">project_type</span></code> parameter, the SDK will default to <code class="docutils literal notranslate"><span class="pre">ProjectType.WATSONX_DATA_FABRIC</span></code>, effectively creating the project within the watsonx view.</p>
 <p>This method returns a <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.project_model.Project" title="ibm_watsonx_data_integration.cpd_models.project_model.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a> object.</p>
@@ -573,9 +588,27 @@ This method returns an HTTP response indicating the status of the delete operati
 </pre></div>
 </div>
 </section>
+<section id="force-deleting-a-project">
+<h2>Force-Deleting a Project<a class="headerlink" href="#force-deleting-a-project" title="Link to this heading">#</a></h2>
+<p>In some cases a project may become impossible to delete through the normal path - for example when its
+storage instance has been removed externally, leaving it in a state where
+active-job checks cannot be satisfied.
+In such cases <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.platform.Platform.delete_project" title="ibm_watsonx_data_integration.platform.Platform.delete_project"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Platform.delete_project()</span></code></a>
+returns an error and the project cannot be removed via the UI either.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">force=True</span></code> to bypass these checks and delete the project directly.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">platform</span><span class="o">.</span><span class="n">delete_project</span><span class="p">(</span><span class="n">my_project</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">&lt;Response [204]&gt;</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">force=True</span></code> skips all validations. Only use it when the normal delete fails
+and the project is confirmed to be in an unrecoverable state.</p>
+</div>
+</section>
 <section id="associating-a-service-with-a-project">
 <h2>Associating a Service with a Project<a class="headerlink" href="#associating-a-service-with-a-project" title="Link to this heading">#</a></h2>
-<p>In the UI, you can associate a service with a project by navigating to you project -&gt; Manage -&gt; Services &amp; integrations -&gt; Associate service.</p>
+<p>In the UI, you can associate a service with a project by navigating to your project -&gt; Manage -&gt; Services &amp; integrations -&gt; Associate service.</p>
 <p>To associate a service with a project via the SDK, use the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.project_model.Project.associate_service" title="ibm_watsonx_data_integration.cpd_models.project_model.Project.associate_service"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Project.associate_service()</span></code></a> method.</p>
 <p>This method accepts a <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.service_model.Service" title="ibm_watsonx_data_integration.cpd_models.service_model.Service"><code class="xref py py-class docutils literal notranslate"><span class="pre">Service</span></code></a> instance and an optional <code class="docutils literal notranslate"><span class="pre">compute_type</span></code> parameter.
 If <code class="docutils literal notranslate"><span class="pre">compute_type</span></code> is not provided, the SDK infers it automatically from the service CRN.
@@ -688,6 +721,7 @@ It accepts either a <a class="reference internal" href="../../api/models.html#ib
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-a-project">Importing a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-a-project">Updating a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deleting-a-project">Deleting a Project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#force-deleting-a-project">Force-Deleting a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#associating-a-service-with-a-project">Associating a Service with a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-services-associated-with-a-project">Viewing Services Associated with a Project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dissociating-a-service-from-a-project">Dissociating a Service from a Project</a></li>

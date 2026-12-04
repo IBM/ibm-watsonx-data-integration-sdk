@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -393,7 +407,7 @@ document.write(`
   <section id="subflows">
 <span id="preparing-data-subflows"></span><h1>Subflows<a class="headerlink" href="#subflows" title="Link to this heading">#</a></h1>
 <p>A subflow is a batch flow component that can be used to simplify a complex design visually to make it easier to
-understand and/or act as a reusable component by other data flows.</p>
+understand and/or act as a reusable component for other data flows.</p>
 <dl class="simple">
 <dt>There are two primary types of subflows:</dt><dd><ul class="simple">
 <li><p>Local Subflow: A subflow that is local to the data flow you are working on. It is not its own asset and cannot be used by other flows.</p></li>
@@ -507,7 +521,7 @@ Most of these operations are covered in the <a class="reference internal" href="
 <dl class="simple">
 <dt>There are two stages that are unique to subflows:</dt><dd><ul class="simple">
 <li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">EntryNode</span></code>: acts as an entry point into the subflow</p></li>
-<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ExitNode</span></code>: acts as an exit point into the subflow</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ExitNode</span></code>: acts as an exit point from the subflow</p></li>
 </ul>
 </dd>
 </dl>
@@ -572,10 +586,10 @@ along with the <code class="docutils literal notranslate"><span class="pre">name
 <span id="preparing-data-subflows-deleting-a-subflow"></span><h2>Deleting a Subflow<a class="headerlink" href="#deleting-a-subflow" title="Link to this heading">#</a></h2>
 <section id="preparing-data-subflows-deleting-a-subflow-deleting-a-subflow">
 <span id="id4"></span><h3>Deleting a Subflow<a class="headerlink" href="#preparing-data-subflows-deleting-a-subflow-deleting-a-subflow" title="Link to this heading">#</a></h3>
-<p>To delete a subflow in the UI, you can go to <strong>Assets</strong>, choose a flow and click on the three dots next to it and choose <code class="docutils literal notranslate"><span class="pre">Delete</span></code>.</p>
+<p>To delete a subflow in the UI, you can go to <strong>Assets</strong>, choose a flow, and click on the three dots next to it and choose <code class="docutils literal notranslate"><span class="pre">Delete</span></code>.</p>
 <a class="reference internal image-reference" href="../../../_images/delete_subflow.png"><img alt="Screenshot of deleting subflow." class="align-center" src="../../../_images/delete_subflow.png" style="width: 100%;" />
 </a>
-<p>To delete a flow via the SDK, you need to pass a <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.datastage.models.flow.subflow.Subflow" title="ibm_watsonx_data_integration.services.datastage.models.flow.subflow.Subflow"><code class="xref py py-class docutils literal notranslate"><span class="pre">Subflow</span></code></a> instance
+<p>To delete a subflow via the SDK, you need to pass a <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.datastage.models.flow.subflow.Subflow" title="ibm_watsonx_data_integration.services.datastage.models.flow.subflow.Subflow"><code class="xref py py-class docutils literal notranslate"><span class="pre">Subflow</span></code></a> instance
 to the <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.cpd_models.project_model.Project.delete_subflow" title="ibm_watsonx_data_integration.cpd_models.project_model.Project.delete_subflow"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Project.delete_subflow()</span></code></a> method.</p>
 <p>This method returns an HTTP response indicating the status of the update operation.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">project</span><span class="o">.</span><span class="n">delete_subflow</span><span class="p">(</span><span class="n">duplicated_subflow</span><span class="p">)</span>
@@ -680,7 +694,7 @@ specifying which link the parent flow should map to.</p>
 <p>This section covers the use of parameter sets in external subflows. Local subflows use the parameter sets and local parameters of their parent.</p>
 <section id="using-parameter-sets">
 <span id="preparing-data-subflows-using-parameter-sets-in-subflows-using-parameter-sets"></span><h3>Using Parameter Sets<a class="headerlink" href="#using-parameter-sets" title="Link to this heading">#</a></h3>
-<p>The process of using parameter sets in subflows is the exact same as using one in a flow. This process is explained in the <a class="reference internal" href="../parameter_sets.html#preparing-data-parameter-sets"><span class="std std-ref">Parameter Sets</span></a> section. In order for a subflow to use a parameter set its parent must also use the parameter set.</p>
+<p>The process of using parameter sets in subflows is the exact same as using one in a flow. This process is explained in the <a class="reference internal" href="../parameter_sets.html#preparing-data-parameter-sets"><span class="std std-ref">Parameter Sets</span></a> section. In order for a subflow to use a parameter set, its parent must also use the parameter set.</p>
 </section>
 <section id="using-local-parameters">
 <span id="preparing-data-subflows-using-parameter-sets-in-subflows-using-local-parameters"></span><h3>Using Local Parameters<a class="headerlink" href="#using-local-parameters" title="Link to this heading">#</a></h3>
@@ -724,7 +738,7 @@ This method takes the <code class="docutils literal notranslate"><span class="pr
 
 <span class="n">paramset_subflow2</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">add_subflow</span><span class="p">(</span><span class="n">get_created_subflow</span><span class="p">(),</span> <span class="s1">&#39;paramset_subflow2&#39;</span><span class="p">)</span>
 
-<span class="n">paramset_subflow</span><span class="o">.</span><span class="n">set_local_parameter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;num&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span>
+<span class="n">paramset_subflow2</span><span class="o">.</span><span class="n">set_local_parameter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;num&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

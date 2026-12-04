@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -352,6 +366,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project">project</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-flows">batch-flows</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-flows">streaming-flows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-udi-flow">create-udi-flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jobs-and-job-runs">jobs-and-job-runs</a></li>
 </ul>
 </li>
@@ -388,6 +403,7 @@ document.write(`
 <li><p><strong>project</strong> - Project creation, listing, and management</p></li>
 <li><p><strong>batch-flows</strong> - Building, configuring, and running batch flows</p></li>
 <li><p><strong>streaming-flows</strong> - Building, configuring, and running streaming flows</p></li>
+<li><p><strong>create-udi-flow</strong> - Building, configuring, and running UDI (Unstructured Data Integration) flows</p></li>
 <li><p><strong>jobs-and-job-runs</strong> - Job creation, execution, and monitoring</p></li>
 </ul>
 </section>
@@ -401,6 +417,7 @@ document.write(`
 <ul class="simple">
 <li><p>Mandatory startup sequence (reading best practices before any code generation)</p></li>
 <li><p>Authentication patterns for SaaS (IAM) and On-Premises (CP4D) deployments</p></li>
+<li><p>SaaS URL consistency: the <code class="docutils literal notranslate"><span class="pre">base_auth_url</span></code> passed to <code class="docutils literal notranslate"><span class="pre">IAMAuthenticator</span></code> must match the <code class="docutils literal notranslate"><span class="pre">base_url</span></code> passed to <code class="docutils literal notranslate"><span class="pre">Platform</span></code></p></li>
 <li><p>Platform object initialization</p></li>
 <li><p>Core SDK sequencing rules and order of operations</p></li>
 <li><p>Collection methods for projects, flows, jobs, engines, and environments</p></li>
@@ -409,7 +426,7 @@ document.write(`
 <li><p>Error handling and configuration</p></li>
 </ul>
 <p><strong>Key Guidance</strong>: This skill emphasizes that code examples are non-authoritative and serve only to illustrate patterns and ordering. All identifiers (methods, fields, enums, types) must be confirmed via <code class="docutils literal notranslate"><span class="pre">search_sdk_documentation</span></code> (primary) or <code class="docutils literal notranslate"><span class="pre">get_model_reference</span></code> (fallback).</p>
-<p><strong>Typical Usage</strong>: AI assistants load this skill first to understand general SDK patterns, then load the appropriate specialized skill (project, batch-flows, streaming-flows, or jobs-and-job-runs) based on the specific task.</p>
+<p><strong>Typical Usage</strong>: AI assistants load this skill first to understand general SDK patterns, then load the appropriate specialized skill (project, batch-flows, streaming-flows, create-udi-flow, or jobs-and-job-runs) based on the specific task.</p>
 </section>
 <section id="project">
 <h3>project<a class="headerlink" href="#project" title="Link to this heading">#</a></h3>
@@ -440,7 +457,10 @@ document.write(`
 <li><p>Available batch stages (150+ stages)</p></li>
 <li><p>Stage configuration with accepted values</p></li>
 <li><p>Connecting stages with links</p></li>
+<li><p>Link types: primary, reject, and reference</p></li>
 <li><p>Schema definitions and reuse</p></li>
+<li><p>Setting schema field properties (such as <code class="docutils literal notranslate"><span class="pre">length</span></code> and <code class="docutils literal notranslate"><span class="pre">source</span></code>) as keyword arguments to <code class="docutils literal notranslate"><span class="pre">add_field</span></code></p></li>
+<li><p>Subflows (reusable and local), including their required entry and exit nodes, local parameters, and parameter sets</p></li>
 <li><p>Flow compilation before job creation</p></li>
 <li><p>Job creation and execution</p></li>
 </ul>
@@ -457,14 +477,31 @@ document.write(`
 <li><p>Getting stage configurations in manageable batches</p></li>
 <li><p>Connecting stages in various patterns (basic, chaining, fan-out, Stream Selector)</p></li>
 <li><p>Flow validation before job creation</p></li>
+<li><p>Auditing every configured value against the stage discovery output before creating a job, because passing validation doesn’t mean the flow is ready to run</p></li>
 <li><p>Working in engineless mode when no engine is available</p></li>
 <li><p>Error handling and error stage configuration</p></li>
 </ul>
 </section>
+<section id="create-udi-flow">
+<h3>create-udi-flow<a class="headerlink" href="#create-udi-flow" title="Link to this heading">#</a></h3>
+<p><strong>URI</strong>: <code class="docutils literal notranslate"><span class="pre">skill://create-udi-flow/SKILL.md</span></code></p>
+<p><strong>Description</strong>: Complete workflow for creating UDI (Unstructured Data Integration) flows, including operator discovery, configuration, operator chaining, and job creation.</p>
+<p><strong>What It Covers</strong>:</p>
+<ul class="simple">
+<li><p>Key differences between UDI flows and batch or streaming flows</p></li>
+<li><p>Creating UDI flows and always retrieving them by <code class="docutils literal notranslate"><span class="pre">flow_id</span></code></p></li>
+<li><p>Operator discovery using the <code class="docutils literal notranslate"><span class="pre">list_available_udi_operators</span></code> and <code class="docutils literal notranslate"><span class="pre">list_all_available_operator_configurations_udi</span></code> MCP tools, requesting configurations for five or fewer operator types per call</p></li>
+<li><p>Configuring operators with the <code class="docutils literal notranslate"><span class="pre">sdk_config_name</span></code> values returned by discovery, including connection-based operators</p></li>
+<li><p>Typical RAG pipeline operator ordering (ingest, extract, chunk, embed, and store in a vector database)</p></li>
+<li><p>PII redaction pipelines</p></li>
+<li><p>Common pitfalls, such as creating a second flow after using one for discovery or guessing operator type names</p></li>
+</ul>
+<p>For more information about UDI flows and operators in the SDK, see <a class="reference internal" href="../05_preparing_data/udi/index.html#preparing-data-udi"><span class="std std-ref">UDI (Unstructured Data Integration)</span></a>.</p>
+</section>
 <section id="jobs-and-job-runs">
 <h3>jobs-and-job-runs<a class="headerlink" href="#jobs-and-job-runs" title="Link to this heading">#</a></h3>
 <p><strong>URI</strong>: <code class="docutils literal notranslate"><span class="pre">skill://jobs-and-job-runs/SKILL.md</span></code></p>
-<p><strong>Description</strong>: Creating, managing, and monitoring jobs and job runs in IBM watsonx.data integration.</p>
+<p><strong>Description</strong>: Creating, managing, and monitoring jobs and job runs in IBM watsonx.data Integration.</p>
 <p><strong>What It Covers</strong>:</p>
 <ul class="simple">
 <li><p>Job creation for batch and streaming flows</p></li>
@@ -486,7 +523,7 @@ document.write(`
 <p>Skills are installed server-side and automatically loaded by AI assistants based on the task you’re working on. You don’t need to install or configure skills manually - the AI assistant will:</p>
 <ol class="arabic simple">
 <li><p>Start with the <strong>platform</strong> skill to understand general SDK patterns and mandatory startup sequence</p></li>
-<li><p>Load the appropriate specialized skill (<strong>project</strong>, <strong>batch-flows</strong>, <strong>streaming-flows</strong>, or <strong>jobs-and-job-runs</strong>) based on your task</p></li>
+<li><p>Load the appropriate specialized skill (<strong>project</strong>, <strong>batch-flows</strong>, <strong>streaming-flows</strong>, <strong>create-udi-flow</strong>, or <strong>jobs-and-job-runs</strong>) based on your task</p></li>
 <li><p>Use the guidance in these skills to generate correct SDK code</p></li>
 <li><p>Follow the recommended workflows and best practices</p></li>
 <li><p>Verify all code against SDK documentation using <code class="docutils literal notranslate"><span class="pre">search_sdk_documentation</span></code> and <code class="docutils literal notranslate"><span class="pre">get_model_reference</span></code> tools</p></li>
@@ -506,7 +543,7 @@ document.write(`
 <li><p>Common invalid patterns to avoid</p></li>
 <li><p>Forbidden patterns (never use underscore-prefixed private APIs)</p></li>
 <li><p>Code generation best practices</p></li>
-<li><p>MCP server usage patterns</p></li>
+<li><p>MCP server usage patterns, including session state persistence and polling long-running scripts</p></li>
 <li><p>Quick reference and troubleshooting</p></li>
 </ul>
 </dd>
@@ -514,7 +551,7 @@ document.write(`
 </section>
 <section id="intent-document-resources">
 <h2>Intent Document Resources<a class="headerlink" href="#intent-document-resources" title="Link to this heading">#</a></h2>
-<p>The MCP server provides intent document templates that enable a structured, requirements-first approach to flow creation. Intent documents are <strong>MANDATORY</strong> when creating batch or streaming flows - they must be generated and approved before any code is written.</p>
+<p>The MCP server provides intent document templates that enable a structured, requirements-first approach to flow creation. Intent documents are <strong>MANDATORY</strong> when creating batch, streaming, or UDI flows - they must be generated and approved before any code is written.</p>
 <section id="what-are-intent-documents">
 <h3>What Are Intent Documents?<a class="headerlink" href="#what-are-intent-documents" title="Link to this heading">#</a></h3>
 <p>Intent documents are structured specifications that capture all requirements, configurations, and design decisions before generating code for data integration flows. They serve as a contract between you and the AI assistant, ensuring complete understanding of what needs to be built.</p>
@@ -566,6 +603,20 @@ document.write(`
 <li><p>Complete stage configurations with accepted values</p></li>
 <li><p>Connection map for all stage connections</p></li>
 <li><p>Error handling configuration</p></li>
+<li><p>Validation strategy, including a pre-job configuration audit checklist</p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">intent://udi-flow</span></code></dt><dd><p>Template and instructions for UDI flow intent documents. Includes:</p>
+<ul class="simple">
+<li><p>Flow overview and business purpose</p></li>
+<li><p>Data sources (ingest operators)</p></li>
+<li><p>Processing operators</p></li>
+<li><p>Data destinations, such as a vector database</p></li>
+<li><p>Flow topology diagram</p></li>
+<li><p>Operator discovery results (from MCP tools)</p></li>
+<li><p>Operator configuration details</p></li>
+<li><p>Features and schema for vector database storage and filtering</p></li>
+<li><p>Job configuration</p></li>
 <li><p>Validation strategy</p></li>
 </ul>
 </dd>
@@ -575,7 +626,7 @@ document.write(`
 <h3>Workflow for Flow Creation<a class="headerlink" href="#workflow-for-flow-creation" title="Link to this heading">#</a></h3>
 <p>The intent document workflow is <strong>NON-NEGOTIABLE</strong> for all flow creation:</p>
 <ol class="arabic simple">
-<li><p><strong>Read Intent Resource</strong>: AI assistant reads the appropriate intent resource (<code class="docutils literal notranslate"><span class="pre">intent://batch-flow</span></code> or <code class="docutils literal notranslate"><span class="pre">intent://streaming-flow</span></code>)</p></li>
+<li><p><strong>Read Intent Resource</strong>: AI assistant reads the appropriate intent resource (<code class="docutils literal notranslate"><span class="pre">intent://batch-flow</span></code>, <code class="docutils literal notranslate"><span class="pre">intent://streaming-flow</span></code>, or <code class="docutils literal notranslate"><span class="pre">intent://udi-flow</span></code>)</p></li>
 <li><p><strong>Generate Intent Document</strong>: AI assistant generates a complete intent document following the template</p></li>
 <li><p><strong>Include Mermaid Diagram</strong>: Every intent document MUST include a Mermaid diagram showing the complete flow topology (this is MANDATORY)</p></li>
 <li><p><strong>Present for Review</strong>: AI assistant presents the intent document to you for review and approval</p></li>
@@ -692,6 +743,7 @@ graph LR
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project">project</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-flows">batch-flows</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-flows">streaming-flows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-udi-flow">create-udi-flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jobs-and-job-runs">jobs-and-job-runs</a></li>
 </ul>
 </li>

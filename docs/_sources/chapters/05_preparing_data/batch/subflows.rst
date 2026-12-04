@@ -4,7 +4,7 @@ Subflows
 ========
 
 A subflow is a batch flow component that can be used to simplify a complex design visually to make it easier to
-understand and/or act as a reusable component by other data flows.
+understand and/or act as a reusable component for other data flows.
 
 There are two primary types of subflows:
     * Local Subflow: A subflow that is local to the data flow you are working on. It is not its own asset and cannot be used by other flows.
@@ -28,11 +28,11 @@ Prerequisites
 ~~~~~~~~~~~~~
 
 To create a subflow using the SDK, make sure you have completed the following steps:
-    * :ref:`Created a project<projects__projects__creating_a_project>`.
+    * :ref:`Created a project <projects__projects__creating_a_project>`.
 
 To create a local subflow using the SDK, make sure you have completed the following steps:
-    * :ref:`Created a project<projects__projects__creating_a_project>`.
-    * :ref:`Created a flow<preparing_data__batch__flows__creating_a_flow>`.
+    * :ref:`Created a project <projects__projects__creating_a_project>`.
+    * :ref:`Created a flow <preparing_data__batch__flows__creating_a_flow>`.
 
 .. note::
     Subflows are a BatchFlow-only feature.
@@ -157,7 +157,7 @@ Unique Stages to Subflows
 
 There are two stages that are unique to subflows:
     * :py:class:`~ibm_watsonx_data_integration.services.datastage.models.flow.dag.EntryNode`: acts as an entry point into the subflow
-    * :py:class:`~ibm_watsonx_data_integration.services.datastage.models.flow.dag.ExitNode`: acts as an exit point into the subflow
+    * :py:class:`~ibm_watsonx_data_integration.services.datastage.models.flow.dag.ExitNode`: acts as an exit point from the subflow
 
 .. image:: /_static/images/subflows/entry_exit_nodes.png
    :alt: Screenshot of the entry and exit node stage options.
@@ -208,7 +208,7 @@ Updating a Local Subflow
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 In the UI, you can update a local subflow by making changes to it and saving the parent flow. For more information,
-see :ref:`Updating a Flow<preparing_data__batch__flows__updating_a_flow>`.
+see :ref:`Updating a Flow <preparing_data__batch__flows__updating_a_flow>`.
 
 .. _preparing_data__subflows__duplicating_a_subflow:
 
@@ -265,7 +265,7 @@ Deleting a Subflow
 Deleting a Subflow
 ^^^^^^^^^^^^^^^^^^
 
-To delete a subflow in the UI, you can go to **Assets**, choose a flow and click on the three dots next to it and choose ``Delete``.
+To delete a subflow in the UI, you can go to **Assets**, choose a flow, and click on the three dots next to it and choose ``Delete``.
 
 .. image:: /_static/images/subflows/delete_subflow.png
    :alt: Screenshot of deleting subflow.
@@ -273,7 +273,7 @@ To delete a subflow in the UI, you can go to **Assets**, choose a flow and click
    :width: 100%
 
 
-To delete a flow via the SDK, you need to pass a :py:class:`~ibm_watsonx_data_integration.services.datastage.models.flow.subflow.Subflow` instance
+To delete a subflow via the SDK, you need to pass a :py:class:`~ibm_watsonx_data_integration.services.datastage.models.flow.subflow.Subflow` instance
 to the :py:meth:`Project.delete_subflow() <ibm_watsonx_data_integration.cpd_models.project_model.Project.delete_subflow>` method.
 
 This method returns an HTTP response indicating the status of the update operation.
@@ -424,7 +424,7 @@ This section covers the use of parameter sets in external subflows. Local subflo
 Using Parameter Sets
 ^^^^^^^^^^^^^^^^^^^^
 
-The process of using parameter sets in subflows is the exact same as using one in a flow. This process is explained in the :ref:`Parameter Sets <preparing_data__parameter_sets>` section. In order for a subflow to use a parameter set its parent must also use the parameter set.
+The process of using parameter sets in subflows is the exact same as using one in a flow. This process is explained in the :ref:`Parameter Sets <preparing_data__parameter_sets>` section. In order for a subflow to use a parameter set, its parent must also use the parameter set.
 
 .. _preparing_data__subflows__using_parameter_sets_in_subflows__using_local_parameters:
 
@@ -476,4 +476,4 @@ This method takes the ``name`` of the local parameter you want to change and the
 
     paramset_subflow2 = flow.add_subflow(get_created_subflow(), 'paramset_subflow2')
 
-    paramset_subflow.set_local_parameter(name='num', value=36)
+    paramset_subflow2.set_local_parameter(name='num', value=36)

@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -431,7 +445,7 @@ document.write(`
 <p>See <a class="reference internal" href="../04_projects/jobs.html#projects-jobs-run-logs"><span class="std std-ref">JobRun Logs</span></a>.</p>
 </li>
 <li><p>Fixed project asset ownership validation.</p>
-<p>See <a class="reference internal" href="../04_projects/projects.html#projects-projects"><span class="std std-ref">Projects</span></a></p>
+<p>See <a class="reference internal" href="../04_projects/projects.html#projects-projects"><span class="std std-ref">Projects</span></a>.</p>
 </li>
 <li><p>Python code generator enhancements and improvements.</p>
 <p>See <a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_batch.html#getting-started-and-tutorials-code-generation-batch"><span class="std std-ref">Code Generation (Batch)</span></a>,
@@ -564,7 +578,7 @@ and <a class="reference internal" href="../03_getting_started_and_tutorials/code
 <li><p>Added support for retrieving, adding, and removing members from AccessGroups.</p>
 <p>See <a class="reference internal" href="../06_access_control/index.html#access-control"><span class="std std-ref">Access Control</span></a>.</p>
 </li>
-<li><p>Engine and Environment API clients &amp; model moved under streaming flows service.</p>
+<li><p>Engine and Environment API clients &amp; models moved under streaming flows service.</p>
 <p>See <a class="reference internal" href="../04_projects/engines_streaming.html#projects-engines"><span class="std std-ref">Streaming Engines</span></a> and <a class="reference internal" href="../04_projects/environments_streaming.html#projects-environments-streaming"><span class="std std-ref">Streaming Environments</span></a>.</p>
 </li>
 <li><p>Access pattern updates for all resource IDs.</p></li>

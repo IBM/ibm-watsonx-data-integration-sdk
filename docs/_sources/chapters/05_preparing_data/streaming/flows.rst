@@ -24,9 +24,9 @@ Prerequisites
 ~~~~~~~~~~~~~
 
 To create a flow using the SDK, make sure you have completed the following steps:
-    * :ref:`Created a project<projects__projects__creating_a_project>`.
+    * :ref:`Created a project <projects__projects__creating_a_project>`.
     * :ref:`Created an environment in the project <projects__environments__creating_an_environment>`.
-    * :ref:`Installed an engine in your environment<projects__environments__retrieving_install_command>`.
+    * :ref:`Installed an engine in your environment <projects__environments__retrieving_install_command>`.
 
 .. note::
     Currently, the SDK only supports creating a flow with an engine installed.
@@ -111,7 +111,7 @@ By default, flows are automatically arranged when updated. This behavior can be 
 Automatic Arrangement (Default Behavior)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When you create a new flow, automatic arrangement is enabled by default. This means stages will be automatically positioned based on their stages and links whenever the flow is updated:
+When you create a new flow, automatic arrangement is enabled by default. This means stages will be automatically positioned based on the flow topology whenever the flow is updated:
 
 .. code-block:: python
 
@@ -465,7 +465,7 @@ The ``issues`` attribute contains a list of validation errors. There are two typ
 
 .. _preparing_data__streaming__flows__previewing_a_flow:
 
-Previewing a flow
+Previewing a Flow
 ~~~~~~~~~~~~~~~~~
 
 In the UI, you can preview a flow by clicking the **Preview** icon.
@@ -508,18 +508,23 @@ You must also set the ``conflict_resolution`` parameter, which determines how to
     * ``'replace'`` - replace the existing flow with the flow to be imported.
     * ``'rename'`` - keep the existing flow and rename the flow that is being imported.
 
-You can optionally import a flow's associated jobs and connections alongside the flow itself using the
+You can optionally import a flow's associated connections, parameter sets and subflows alongside the flow itself using the
 ``import_dependencies`` parameter. Pass a list of
 :py:class:`~ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingImportDependency`
 values to control which dependency types are included:
 
-* :py:attr:`StreamingImportDependency.JOB <ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingImportDependency.JOB>` — re-creates jobs that were associated with the exported flow.
-* :py:attr:`StreamingImportDependency.CONNECTION <ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingImportDependency.CONNECTION>` — re-creates connections that were referenced by the exported flow.
+* ``StreamingImportDependency.CONNECTION`` — re-creates connections that were referenced by the exported flow.
+* ``StreamingImportDependency.PARAMETER_SET`` — re-creates parameter sets that were referenced by the exported flow.
+* ``StreamingImportDependency.SUBFLOW`` — re-creates subflows that were referenced by the exported flow.
+
+.. note::
+   ``StreamingImportDependency.JOB`` is deprecated. Jobs can no longer be imported, so it is ignored
+   (with a ``DeprecationWarning``) and will be removed in a future release.
 
 The function returns either an imported :py:class:`~ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow`
 or a list of imported :py:class:`~ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow` objects.
 
-.. skip: start 'Import Flows API endpoint not on Prod yet'
+.. skip: start 'flows_to_import.zip does not exist'
 
 .. code-block:: python
 
@@ -529,11 +534,13 @@ or a list of imported :py:class:`~ibm_watsonx_data_integration.services.streamse
     ...     flow_type='streaming',
     ...     source='flows_to_import.zip',
     ...     conflict_resolution='replace',
-    ...     import_dependencies=[StreamingImportDependency.JOB, StreamingImportDependency.CONNECTION],
+    ...     import_dependencies=[StreamingImportDependency.CONNECTION, StreamingImportDependency.SUBFLOW],
     ... )
     StreamingFlow(name='dummy_flow', description='dummy_description', flow_id='...', engine_version='...')
 
 .. skip: end
+
+
 
 .. _preparing_data__streaming__flows__handling_error_records:
 
@@ -543,7 +550,7 @@ Handling Error Records
 To edit error record handling in the UI, click the gear icon in the top-right corner of the screen on a flow's edit page.
 
 .. image:: /_static/images/flows/save_flow_button.png
-   :alt: Screenshot of opening a flow settings.
+   :alt: Screenshot of opening the flow settings.
    :align: center
    :width: 100%
 
@@ -574,7 +581,7 @@ You need to pass either the ``label`` or the ``name`` of the new error stage. Yo
 
 .. note::
 
-    All error stages other than ``Discard`` will have configuration options for you to customize your experience.
+    All error stages other than ``Discard`` will have configuration options that you can customize.
 
 .. code-block:: python
 

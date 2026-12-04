@@ -54,11 +54,11 @@ This property returns a :py:class:`~ibm_watsonx_data_integration.cpd_models.conn
 
     >>> # Return a list of all datasource types that match `perspective`
     >>> platform.datasources.get_all(perspective='wx')
-    [DatasourceType(name='informix'), DatasourceType(name='postgresql-ibmcloud'), ...]
+    [DatasourceType(...), DatasourceType(...), ...]
 
     >>> # Return a list of all datasource types
     >>> platform.datasources
-    [DatasourceType(name='informix'), DatasourceType(name='postgresql-ibmcloud'), ...]
+    [DatasourceType(...), DatasourceType(...), ...]
 
 .. tip::
 

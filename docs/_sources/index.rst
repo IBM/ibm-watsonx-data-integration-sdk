@@ -5,7 +5,7 @@ The ``ibm-watsonx-data-integration`` SDK for Python enables developers and data 
 
 With this SDK, users can automate and manage Flow lifecycles such as creating, configuring, starting, stopping, and monitoring Flows directly in code.
 
-The ``ibm-watsonx-data-integration`` SDK is supported on Python 3.10+.
+The ``ibm-watsonx-data-integration`` SDK is supported on Python 3.11+.
 
 .. toctree::
    :maxdepth: 3

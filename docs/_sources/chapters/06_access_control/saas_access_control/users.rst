@@ -17,12 +17,12 @@ Listing all users
 In the UI, you can view all users in the current account by navigating to **Top left hamburger menu -> Administration -> Access (IAM) -> Users**.
 
 .. image:: /_static/images/users/list_users.png
-   :alt: Screenshot of the User list in the UI  - Step 1
+   :alt: Screenshot of the User list in the UI - Step 1
    :align: center
    :width: 100%
 
 .. image:: /_static/images/users/list_users1.png
-   :alt: Screenshot of the User list in the UI  - Step 2
+   :alt: Screenshot of the User list in the UI - Step 2
    :align: center
    :width: 100%
 

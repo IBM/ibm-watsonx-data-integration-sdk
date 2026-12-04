@@ -182,6 +182,7 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -350,6 +364,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#masking-authentication-credentials">Masking Authentication Credentials</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-usage">Example usage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-jupyter-notebooks">Generating Jupyter Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-sets">Parameter Sets</a></li>
 </ul>
             </nav>
         </div>
@@ -368,15 +383,15 @@ document.write(`
 <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.codegen.generator.PythonGenerator" title="ibm_watsonx_data_integration.codegen.generator.PythonGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">PythonGenerator</span></code></a> class to automate the transformation.</p>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
-<p>To properly generate a script, you will need a correctly configured authenticator class (for example: <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.common.auth.IAMAuthenticator" title="ibm_watsonx_data_integration.common.auth.IAMAuthenticator"><code class="xref py py-class docutils literal notranslate"><span class="pre">IAMAuthenticator</span></code></a>).</p>
+<p>To properly generate a script, you will need a correctly configured authenticator class (for example, <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.common.auth.IAMAuthenticator" title="ibm_watsonx_data_integration.common.auth.IAMAuthenticator"><code class="xref py py-class docutils literal notranslate"><span class="pre">IAMAuthenticator</span></code></a>).</p>
 </section>
 <section id="masking-authentication-credentials">
 <h2>Masking Authentication Credentials<a class="headerlink" href="#masking-authentication-credentials" title="Link to this heading">#</a></h2>
-<p>The part of the generated script will include the creation of an authenticator object based on the one you have configured.
-By default, the sensitive values, such as api keys, will be replaced with environment variables. If you would like to include
+<p>The generated script will include the creation of an authenticator object based on the one you have configured.
+By default, the sensitive values, such as API keys, will be replaced with environment variables. If you would like to include
 sensitive credentials in your script, you can pass <code class="docutils literal notranslate"><span class="pre">mask_credentials=False</span></code> into the constructor of
 <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.codegen.generator.PythonGenerator" title="ibm_watsonx_data_integration.codegen.generator.PythonGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ibm_watsonx_data_integration.codegen.generator.PythonGenerator</span></code></a>.</p>
-<p>If you do choose to leave the credentials masked, you can expect the following environment variables to replace their
+<p>If you do choose to keep the credentials masked, you can expect the following environment variables to replace their
 corresponding credentials:</p>
 <ul class="simple">
 <li><p><strong>IBM_CLOUD_API_KEY</strong>: <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.common.auth.IAMAuthenticator.api_key" title="ibm_watsonx_data_integration.common.auth.IAMAuthenticator.api_key"><code class="xref py py-attr docutils literal notranslate"><span class="pre">IAMAuthenticator.api_key</span></code></a></p></li>
@@ -442,6 +457,34 @@ and documentation. The notebook organizes the code into logical cells:</p>
 </div>
 <p>The generated notebook can be opened in JupyterLab, Jupyter Notebook, or any compatible notebook environment.</p>
 </section>
+<section id="parameter-sets">
+<h2>Parameter Sets<a class="headerlink" href="#parameter-sets" title="Link to this heading">#</a></h2>
+<p>If a flow uses a parameter set, the generated code includes the parameter set’s definition. Use the
+<code class="docutils literal notranslate"><span class="pre">parameter_set_mode</span></code> argument to control how the generated code handles a parameter set that may already exist in
+the project:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'get_or_create'</span></code> (default): Reuse a parameter set with the same name if it already exists in the project, and
+create it otherwise. The generated script can be run in the project the flow was exported from without a duplicate
+name error. An existing parameter set is reused as-is, and its contents are not updated.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'create'</span></code>: Always generate code that creates the parameter set. Running the code fails if a parameter set with
+that name already exists.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">generator</span> <span class="o">=</span> <span class="n">PythonGenerator</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">source</span><span class="o">=</span><span class="n">flow</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">destination</span><span class="o">=</span><span class="s1">&#39;/tmp/output.py&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">auth</span><span class="o">=</span><span class="n">auth</span><span class="p">,</span>  <span class="c1"># pragma: allowlist secret</span>
+<span class="gp">... </span>    <span class="n">base_api_url</span><span class="o">=</span><span class="s1">&#39;https://api.ca-tor.dai.cloud.ibm.com&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">parameter_set_mode</span><span class="o">=</span><span class="s1">&#39;create&#39;</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">generator</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+<span class="go">PosixPath(&#39;/tmp/output.py&#39;)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">parameter_set_mode</span></code> applies only to parameter sets. It has no effect when generating code for connections.</p>
+</div>
+</section>
 </section>
 
 
@@ -493,6 +536,7 @@ and documentation. The notebook organizes the code into logical cells:</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#masking-authentication-credentials">Masking Authentication Credentials</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-usage">Example usage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-jupyter-notebooks">Generating Jupyter Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-sets">Parameter Sets</a></li>
 </ul>
   </nav></div>
 

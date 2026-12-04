@@ -20,6 +20,9 @@ Requirements
 
 - **Python**: 3.11–3.12 (3.12 recommended)
 - **uv** (recommended) *or* any Python 3.11/3.12 virtual environment
+- **IBM watsonx.data Integration SDK**: 2.0.0 or later. It's installed automatically
+  with the server, and its version determines which documentation the server uses
+  (see :ref:`mcp_docs_version_matching`).
 
 ----
 
@@ -112,13 +115,19 @@ You should see the following output regardless of which install method you used:
     options:
       -h, --help            show this help message and exit
       --clear-cache         Clear all cached documentation before starting
+                            (resources_cache/ and docs/)
       --disable-execution-tools
                             Disable execute_script and stage discovery tools
+                            (useful for remote/SSE deployments)
       --transport {stdio,sse}
-                            Transport protocol to use (default: stdio)
-      --host HOST           Host to bind to when using SSE transport (default: 0.0.0.0)
-      --port PORT           Port to bind to when using SSE transport (default: 8000)
-      --use-local-docs      Use bundled local HTML docs instead of live documentation
+                            Transport protocol to use (default: stdio). Use 'sse'
+                            for HTTP/SSE server.
+      --host HOST           Host to bind to when using SSE transport (default:
+                            0.0.0.0). Has no effect with stdio transport.
+      --port PORT           Port to bind to when using SSE transport (default:
+                            8000). Has no effect with stdio transport.
+      --use-local-docs      Use bundled local HTML docs instead of retrieving
+                            documentation live.
 
 ----
 
@@ -328,15 +337,19 @@ section that matches your client.
 
 .. _client_bob:
 
-Bob (VS Code)
-~~~~~~~~~~~~~
+Bob
+~~~
 
-Bob is the IBM AI coding assistant that runs inside Visual Studio Code. MCP servers
-are managed from the **MCP** section of Bob's settings panel.
+Bob is the IBM AI coding IDE, built on top of VS Code. It is a separate application,
+not a VS Code extension, so a standard VS Code installation does not include Bob.
+Download and install IBM Bob on the machine where you want to use it. Each user needs
+their own Bob installation. MCP servers are managed from the **MCP** section of Bob's
+settings panel.
 
 **Steps:**
 
-1. Open VS Code and click the **Bob** icon in the activity bar.
+1. Download and install IBM Bob, then open Bob and click the **Bob** icon in the
+   activity bar.
 2. Click the **Settings** (⚙️ gear icon) to open Bob's settings.
 3. Scroll to the **MCP** section.
 4. Click the **+** (plus) button in the bottom-right of the MCP server list to add a
@@ -350,7 +363,7 @@ are managed from the **MCP** section of Bob's settings panel.
 7. Add your chosen server entry from :ref:`config_blocks_stdio` into the
    ``"mcpServers"`` object and **save** the file.
 8. Click the **↺** (refresh) button next to the **+** to reload the server list.
-   The new server should appear immediately — no VS Code restart required.
+   The new server should appear immediately — no Bob restart required.
 
 **Example** ``mcp.json`` **after edit:**
 
@@ -481,7 +494,7 @@ VS Code supports MCP servers natively from version 1.99 onward.
 
 **Steps:**
 
-1. Open VS Code and open the **GitHub Copilot** panel (``⌃⌘I`` / ``Ctrl+Alt+I``).
+1. Open VS Code and access the **GitHub Copilot** panel (``⌃⌘I`` / ``Ctrl+Alt+I``).
 2. Click the **Settings** (⚙️ gear icon) in the Copilot panel header.
 3. Go to the **MCP Servers** tab.
 4. Click the **+** button to add a new server.
@@ -542,6 +555,11 @@ finished initialising and is ready to accept requests:
 
     [INFO] Documentation bootstrap complete
 
+Before this line, the server logs which documentation source it selected, for
+example ``Using live docs (version 2.1.0)`` or
+``Using local docs (version 2.1.0) from <path>``. See
+:ref:`mcp_docs_version_matching`.
+
 If you do not see this message, check the client's MCP logs or developer console for
 error output.
 
@@ -575,8 +593,10 @@ configuration blocks in :ref:`config_blocks_stdio` for examples.
 
 **Region selection:**
 
-The server defaults to the Toronto region. The AI assistant can ask you to specify
-a different region when needed. Available regions (``IBMCloudRegion`` enum):
+There is no default region. The server's best practices instruct your AI assistant
+to ask which region your instance is in before it runs code against a SaaS
+deployment. The assistant then passes the region to tools as ``region_name``, or
+passes ``base_api_url`` instead. Available regions (``IBMCloudRegion`` enum):
 
 .. list-table::
    :header-rows: 1
@@ -585,7 +605,7 @@ a different region when needed. Available regions (``IBMCloudRegion`` enum):
    * - Value
      - Region
    * - ``TORONTO``
-     - Toronto, Canada *(default)*
+     - Toronto, Canada
    * - ``DALLAS``
      - Dallas, USA
    * - ``FRANKFURT``
@@ -688,26 +708,60 @@ Replace ``/path/to/ca.crt`` with the absolute path to your certificate file.
 Advanced Usage
 --------------
 
+.. _mcp_docs_version_matching:
+
+Documentation Version Matching
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``search_sdk_documentation`` and ``get_model_reference`` tools answer from
+documentation that matches the SDK version installed with the server. At startup,
+the server picks its documentation source in this order:
+
+1. If the live documentation site is reachable and documents the same major and
+   minor version as the installed SDK, the server uses the live documentation.
+2. Otherwise, it uses the bundled documentation for the installed SDK's major and
+   minor version. The package bundles documentation for recent SDK versions (for
+   example, 2.0.x and 2.1.x).
+3. If no bundled documentation matches, it uses the most recent bundled version and
+   logs a warning.
+
+When the selected documentation version changes between runs (for example, after an
+SDK upgrade), the server rebuilds its documentation cache automatically. If no
+documentation is available at all, the documentation tools return an error message
+instead of results.
+
 Offline Documentation Mode
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If your environment cannot reach GitHub Pages, start the server with
-``--use-local-docs``. The server reads bundled HTML files, converts them to cached
-markdown, and builds a LanceDB index locally.
+``--use-local-docs``. The server skips the live site, selects the bundled
+documentation that matches the installed SDK version (see
+:ref:`mcp_docs_version_matching`), converts it to cached markdown, and builds a
+LanceDB index locally.
 
 .. code-block:: bash
 
     data-intg-mcp --use-local-docs
 
+Without this flag, the server still falls back to the bundled documentation when the
+live site can't be reached.
+
 .. important::
-   Bundled docs may lag behind the live site. Re-publish the package periodically
-   to keep the bundled copy current.
+   Bundled docs are a snapshot taken when the package was built. Upgrade the
+   ``ibm_watsonx_data_integration_mcp`` package to get newer bundled docs.
 
 Cache Management
 ~~~~~~~~~~~~~~~~
 
-The server caches documentation in a local vector database. Clear the cache when you
-need to refresh documentation or troubleshoot retrieval issues:
+The server keeps its documentation cache, saved session variables, and script
+execution records in a local cache directory:
+
+- **macOS / Linux**: ``~/.cache/data-intg-mcp``
+- **Windows**: ``%USERPROFILE%\AppData\Local\data-intg-mcp\cache``
+- **If XDG_CACHE_HOME is set** (any OS): ``$XDG_CACHE_HOME/data-intg-mcp``
+
+Clear the cache when you need to refresh documentation or troubleshoot retrieval
+issues:
 
 .. code-block:: bash
 
@@ -718,6 +772,69 @@ Directories removed:
 - ``resources_cache/`` — Cached documentation files
 - ``raw_resource_html/`` — Raw HTML files
 - ``lance_db/`` — LanceDB vector database
+- ``session_states/`` — Saved session variables and script execution records
+
+.. warning::
+   ``--clear-cache`` deletes the saved variables of every ``execute_script``
+   session. If ``DATA_INTG_MCP_STORE_DIR`` points to a custom directory, the
+   execution records there are deleted too.
+
+.. _mcp_execution_settings:
+
+Script Execution Settings
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These optional environment variables control script execution and stage discovery.
+Set them in the ``env`` block of your client configuration (stdio) or in the
+server's environment (SSE). Out-of-range values are adjusted to the nearest allowed
+value, and values that aren't integers are ignored.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 20 45
+
+   * - Variable
+     - Default (allowed range)
+     - Description
+   * - ``DATA_INTG_MCP_SUBPROCESS_TIMEOUT``
+     - ``600`` (min ``10``)
+     - Maximum run time of a script, in seconds. A script that runs longer ends
+       with status ``timeout``.
+   * - ``DATA_INTG_MCP_POLL_BUDGET``
+     - ``50`` (``5`` to ``58``)
+     - How long, in seconds, ``execute_script`` and ``get_execution_result`` wait
+       for a script to finish before returning ``running``.
+   * - ``DATA_INTG_MCP_MAX_CONCURRENT_EXECUTIONS``
+     - ``16`` (min ``1``)
+     - Maximum number of scripts running at once across all sessions. Calls beyond
+       the limit return ``rejected``.
+   * - ``DATA_INTG_MCP_VIEW_GRACE``
+     - ``300`` (min ``30``)
+     - Seconds after a finished result is first returned before it can be removed.
+   * - ``DATA_INTG_MCP_MAX_UNVIEWED_RETENTION``
+     - ``86400`` (min ``300``)
+     - Seconds after a script finishes before a result that was never retrieved
+       can be removed.
+   * - ``DATA_INTG_MCP_MAX_RETAINED_EXECUTIONS``
+     - ``500`` (min ``10``)
+     - Number of stored execution records that triggers cleanup. When it's
+       exceeded, the server removes results that can be removed, then the oldest
+       finished results, starting with ones that were already retrieved.
+   * - ``DATA_INTG_MCP_OUTPUT_RESPONSE_BUDGET``
+     - ``65536`` (min ``1024``)
+     - Maximum bytes of script output returned in one response. Larger output is
+       paged.
+   * - ``DATA_INTG_MCP_MAX_CAPTURE_BYTES``
+     - ``104857600`` (min ``65536``)
+     - Maximum bytes of output kept per script. Output beyond the limit is
+       dropped, and ``capture_capped`` is ``true``.
+   * - ``DATA_INTG_MCP_STAGE_CACHE_SIZE``
+     - ``128`` (min ``0``)
+     - Maximum number of cached results per stage or operator discovery tool.
+       ``0`` turns caching off.
+   * - ``DATA_INTG_MCP_STORE_DIR``
+     - ``session_states`` in the cache directory
+     - Directory for script execution records.
 
 .. _http_sse_transport:
 
@@ -742,12 +859,19 @@ the network:
 .. important::
    **Security notes for SSE deployments:**
 
-   - Use ``--disable-execution-tools`` to disable execute_script and stage discovery
-     tools (strongly recommended for shared or untrusted environments).
+   - Use ``--disable-execution-tools`` to disable script execution and the stage and
+     operator discovery tools (strongly recommended for shared or untrusted
+     environments).
    - When execution tools are enabled, authentication is required.
    - When execution tools are disabled, authentication is optional.
    - Environment variables must be set on the server host, not in client config.
    - Apply network-level access controls when exposing the server over HTTP.
+   - Script sessions are identified only by their ``session_id``. On a shared
+     server, any connected client can list session IDs with ``manage_session`` and
+     can inspect, clear, or run scripts in another client's session, including any
+     saved ``auth`` or ``platform`` objects.
+   - Saved session variables are stored on the server host, in the cache directory
+     described in Cache Management.
 
 Configure a remote MCP client to connect to the SSE server:
 
@@ -776,8 +900,10 @@ Configure a remote MCP client to connect to the SSE server:
    * - ``--port``
      - Port to bind (SSE only, default: ``8000``)
    * - ``--disable-execution-tools``
-     - Disable ``execute_script`` and stage discovery tools
+     - Disable ``execute_script``, ``get_execution_result``, ``cancel_execution``,
+       and the stage and operator discovery tools
    * - ``--clear-cache``
-     - Clear all cached documentation before starting
+     - Clear cached documentation and saved session state before starting
    * - ``--use-local-docs``
-     - Use bundled local HTML docs instead of live documentation
+     - Use the bundled docs that match the installed SDK version instead of live
+       documentation

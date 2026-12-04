@@ -7,7 +7,7 @@ A connection is an object used to store connection-related data for a single dat
 Each connection is defined by exactly one datasource.
 
 .. tip::
-    To read more about datasources see :ref:`Retrieving a DatasourceType <preparing_data__datasources__retrieving_a_datasourcetype>`.
+    To read more about datasources, see :ref:`Retrieving a DatasourceType <preparing_data__datasources__retrieving_a_datasourcetype>`.
 
 The SDK provides functionality to interact with connections.
 

@@ -78,7 +78,7 @@ Below you will find release notes for each version of the ``ibm-watsonx-data-int
 
 * Fixed project asset ownership validation.
 
-  See :ref:`Projects  <projects__projects>`
+  See :ref:`Projects <projects__projects>`.
 
 * Python code generator enhancements and improvements.
 
@@ -240,7 +240,7 @@ Below you will find release notes for each version of the ``ibm-watsonx-data-int
 
   See :ref:`Access Control <access_control>`.
 
-* Engine and Environment API clients & model moved under streaming flows service.
+* Engine and Environment API clients & models moved under streaming flows service.
 
   See :ref:`Streaming Engines <projects__engines>` and :ref:`Streaming Environments <projects__environments_streaming>`.
 

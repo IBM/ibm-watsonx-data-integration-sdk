@@ -11,7 +11,9 @@ Known Issues
 
 * Users may encounter HTTP 429 errors ('too many requests') when making calls from the SDK.
 
-* Changes to batch flow runtime parameters may not appear in the UI. If you are strictly using the SDK, this will not be a problem.
+* Changes to batch flow runtime parameters may not appear correctly in the flow runtime settings UI unless a job named
+  ``<flow_name>.DataStage job`` exists in the project. See :ref:`Setting Runtime Parameters of a Flow <preparing_data__batch__flows__setting_runtime_parameters_of_a_flow>` for details.
+  If you are strictly using the SDK, this will not be a problem.
 
 * When retrieving subflows that contain subflow stages, you cannot modify that subflow's DAG. You can work around this by downloading the flow and using the :py:class:`~ibm_watsonx_data_integration.services.datastage.codegen.python_generator.PythonGenerator` to create the flow.
 
@@ -25,7 +27,7 @@ Limitations
 ~~~~~~~~~~~
 * The SDK only partially supports DataStage (batch processing) functionality at this point. DataStage components will be added in future releases.
 
-* Streaming python generator does not support parameter sets.
+* Streaming Python generator does not support parameter sets.
 
 * When creating a Run Python Script component using ``dsl.component``, only the first two packages specified in the ``packages_to_install`` parameter will be installed. Any additional packages in the list are silently dropped.
 

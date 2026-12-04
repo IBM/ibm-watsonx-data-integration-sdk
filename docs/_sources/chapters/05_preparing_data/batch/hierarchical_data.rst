@@ -120,7 +120,7 @@ The ``source`` argument can be:
 - **A raw path string** such as ``'top/InputLinks/Link_1'`` — used when pointing directly at a list path.
 
 The ``chunk_path`` keyword argument is used by XML and JSON Parser steps to identify the repeating
-element in the schema. When omitted the deepest repeating element is auto-detected.
+element in the schema. When omitted, the deepest repeating element is auto-detected.
 
 .. _preparing_data__hierarchical_data__finalize:
 

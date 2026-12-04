@@ -16,6 +16,7 @@ method and pass a list of :py:class:`~ibm_watsonx_data_integration.cpd_models.fl
 
 You can set the following additional parameters:
     * ``with_plain_text_credentials`` – export credentials in plain text. (only relevant to streaming flows)
+    * ``with_dependencies`` – include flow dependencies, such as parameter sets, in the ZIP file. (only relevant to streaming flows)
     * ``destination`` – specify the export location.
     * ``stream`` – stream the ZIP file data.
 

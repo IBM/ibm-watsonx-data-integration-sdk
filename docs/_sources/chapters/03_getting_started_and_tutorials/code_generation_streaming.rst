@@ -78,3 +78,36 @@ and documentation. The notebook organizes the code into logical cells:
 .. skip: end
 
 The generated notebook can be opened in JupyterLab, Jupyter Notebook, or any compatible notebook environment.
+
+Parameter Sets
+~~~~~~~~~~~~~~
+
+If a flow uses a parameter set, the generated code includes the parameter set's definition. Use the
+``parameter_set_mode`` argument to control how the generated code handles a parameter set that may already exist in
+the project:
+
+- ``'get_or_create'`` (default): Reuse a parameter set with the same name if it already exists in the project, and
+  create it otherwise. The generated script can be run in the project the flow was exported from without a duplicate
+  name error. An existing parameter set is reused as-is, and its contents are not updated.
+- ``'create'``: Always generate code that creates the parameter set. Running the code fails if a parameter set with
+  that name already exists.
+
+.. skip: start 'todo setup proper python generator doc test'
+
+.. code-block:: python
+
+    >>> generator = PythonGenerator(
+    ...     source=flow,
+    ...     destination='/tmp/output.py',
+    ...     auth=auth,  # pragma: allowlist secret
+    ...     base_api_url='https://api.ca-tor.dai.cloud.ibm.com',
+    ...     parameter_set_mode='create'
+    ... )
+    >>> generator.save()
+    PosixPath('/tmp/output.py')
+
+.. skip: end
+
+.. note::
+
+   ``parameter_set_mode`` applies only to parameter sets. It has no effect when generating code for connections.

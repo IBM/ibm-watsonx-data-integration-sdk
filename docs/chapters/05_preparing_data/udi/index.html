@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">UDI (Unstructured Data Integration)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -350,23 +364,77 @@ document.write(`
                   
   <section id="udi-unstructured-data-integration">
 <span id="preparing-data-udi"></span><h1>UDI (Unstructured Data Integration)<a class="headerlink" href="#udi-unstructured-data-integration" title="Link to this heading">#</a></h1>
+<p>The Unstructured Data Integration (UDI) service lets you process, enrich, and extract value from
+unstructured data sources with programmatic flows.</p>
+<p>Use the navigation tree below to explore UDI flow creation, operator management, entity extraction,
+project settings, deployment, and execution diagnostics.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="flows.html">Flows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="flows.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flows.html#udi-flow-lifecycle">UDI Flow Lifecycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flows.html#quickstart-build-and-run-a-document-enrichment-flow">Quickstart: Build and Run a Document-Enrichment Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#creating-a-flow">Creating a Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#retrieving-flows">Retrieving Flows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#updating-a-flow">Updating a Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#duplicating-a-flow">Duplicating a Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#deleting-a-flow">Deleting a Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#running-jobs">Running Jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flows.html#discovering-available-operators">Discovering Available Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flows.html#custom-operators">Custom Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flows.html#deployment-spaces">Deployment Spaces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flows.html#execution-logs">Execution Logs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flows.html#branching-and-merging">Branching and Merging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#parameter-sets-and-local-parameters">Parameter Sets and Local Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flows.html#pipeline-operators">Pipeline Operators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flows.html#api-reference">API Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="operators/index.html">Operators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/custom_operators.html">Custom Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/index.html#adding-operators-to-a-flow">Adding Operators to a Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/index.html#configuring-an-operator">Configuring an Operator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/index.html#configuring-pii-and-hap-redaction">Configuring PII and HAP Redaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/index.html#removing-operators-from-a-flow">Removing Operators from a Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/index.html#inspecting-operators-on-a-flow">Inspecting Operators on a Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operators/index.html#api-reference">API Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="entity_extraction.html">Entity Extraction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="entity_extraction.html#enable-entity-extraction">Enable Entity Extraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entity_extraction.html#document-classes">Document Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entity_extraction.html#document-class-upload-availability">Document Class Upload Availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entity_extraction.html#inspecting-extraction-results">Inspecting Extraction Results</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">UDI Settings</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#current-runtime-configuration-scope">Current Runtime Configuration Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#retrieving-settings">Retrieving Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#updating-settings">Updating Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#configuring-the-default-embedding-model">Configuring the Default Embedding Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#configuring-the-milvus-connection">Configuring the Milvus Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#managing-environment-variables">Managing Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#api-reference">API Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="deployment_spaces.html">Deployment Spaces</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="deployment_spaces.html#before-promoting">Before Promoting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment_spaces.html#listing-available-spaces">Listing Available Spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment_spaces.html#promoting-to-a-space">Promoting to a Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment_spaces.html#running-in-a-space">Running in a Space</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="execution_logs.html">Execution Logs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="execution_logs.html#raw-execution-stats">Raw Execution Stats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution_logs.html#job-run-metrics">Job Run Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution_logs.html#log-coverage">Log Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution_logs.html#human-readable-execution-logs">Human-Readable Execution Logs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution_logs.html#troubleshooting-a-failed-run">Troubleshooting a Failed Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution_logs.html#platform-job-logs">Platform Job Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="branching_and_merging.html">Branching and Merging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="branching_and_merging.html#creating-a-branching-operator">Creating a Branching Operator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="branching_and_merging.html#adding-branches">Adding Branches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="branching_and_merging.html#merging-branches">Merging Branches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="branching_and_merging.html#nested-branching">Nested Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="branching_and_merging.html#complete-branching-example">Complete Branching Example</a></li>
 </ul>
 </li>
 </ul>

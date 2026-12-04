@@ -13,8 +13,8 @@ Prerequisites
 ~~~~~~~~~~~~~
 
 To use compilation modes with the SDK, make sure you have completed the following steps:
-    * :ref:`Created a project<projects__projects__creating_a_project>`.
-    * :ref:`Created a batch flow<preparing_data__batch__flows__creating_a_flow>`.
+    * :ref:`Created a project <projects__projects__creating_a_project>`.
+    * :ref:`Created a batch flow <preparing_data__batch__flows__creating_a_flow>`.
 
 .. _preparing_data__batch__compilation_mode__overview:
 

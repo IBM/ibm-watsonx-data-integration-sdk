@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -367,18 +381,18 @@ This page is actively maintained and updated with each release of the <code clas
 <h2>Known Issues<a class="headerlink" href="#known-issues" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Users may encounter HTTP 429 errors (‘too many requests’) when making calls from the SDK.</p></li>
-<li><p>Changes to batch flow runtime parameters may not appear in the UI. If you are strictly using the SDK, this will not be a problem.</p></li>
+<li><p>Changes to batch flow runtime parameters may not appear correctly in the flow runtime settings UI unless a job named
+<code class="docutils literal notranslate"><span class="pre">&lt;flow_name&gt;.DataStage</span> <span class="pre">job</span></code> exists in the project. See <a class="reference internal" href="../05_preparing_data/batch/flows.html#preparing-data-batch-flows-setting-runtime-parameters-of-a-flow"><span class="std std-ref">Setting Runtime Parameters of a Flow</span></a> for details.
+If you are strictly using the SDK, this will not be a problem.</p></li>
 <li><p>When retrieving subflows that contain subflow stages, you cannot modify that subflow’s DAG. You can work around this by downloading the flow and using the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.services.datastage.codegen.python_generator.PythonGenerator" title="ibm_watsonx_data_integration.services.datastage.codegen.python_generator.PythonGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">PythonGenerator</span></code></a> to create the flow.</p></li>
 <li><p>When using <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.services.datastage.codegen.python_generator.PythonGenerator" title="ibm_watsonx_data_integration.services.datastage.codegen.python_generator.PythonGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">PythonGenerator</span></code></a> on a batch flow that has runtime settings or parameters changed at the flow level, the flow will be generated correctly, but the runtime settings and parameters will not.</p></li>
 <li><p>BatchFlow objects with unsupported stage types can result in the flow not being serialized into a Python object.</p></li>
-<li><p>The SDK incorrectly allows connecting outputs to source-only stages in streaming flows. These stages should only act as data sources and cannot accept inputs from other stages, but the SDK does not enforce this restriction.</p></li>
 </ul>
 </section>
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>The SDK only partially supports DataStage (batch processing) functionality at this point. DataStage components will be added in future releases.</p></li>
-<li><p>Streaming python generator does not support parameter sets.</p></li>
 <li><p>When creating a Run Python Script component using <code class="docutils literal notranslate"><span class="pre">dsl.component</span></code>, only the first two packages specified in the <code class="docutils literal notranslate"><span class="pre">packages_to_install</span></code> parameter will be installed. Any additional packages in the list are silently dropped.</p></li>
 <li><p>Orchestration Pipelines that target the Optimized Runner require compilation before execution. The SDK does not trigger compilation automatically, so pipelines created via the SDK will fail at runtime unless compiled separately through another means (for example, via the UI).</p></li>
 </ul>

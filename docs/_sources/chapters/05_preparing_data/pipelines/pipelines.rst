@@ -138,7 +138,7 @@ Running a Pipeline
 
 To run a pipeline, you first need to create a job from the pipeline, then start the job.
 This is done using the :py:meth:`Project.create_job() <ibm_watsonx_data_integration.cpd_models.project_model.Project.create_job>` method
-followed by the :py:meth:`Job.start() <ibm_watsonx_data_integration.cpd_models.job_model.job_model.Job.start>` method.
+followed by the :py:meth:`Job.start() <ibm_watsonx_data_integration.cpd_models.job_model.Job.start>` method.
 
 .. skip: start
 

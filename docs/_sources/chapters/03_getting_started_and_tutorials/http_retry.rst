@@ -1,6 +1,5 @@
 HTTP Retry Management
 ======================
-|
 
 .. versionadded:: 1.1.0
 
@@ -259,7 +258,7 @@ To disable retries for a specific operation, use the :py:func:`ibm_watsonx_data_
     # Disable retry for this operation
     with no_retry_on_http_error():
         group_to_delete = platform.access_groups.get(name='Test Access Group')
-        platform.delete_access_group(access_group=group_to_delete)   # If HTTPError occurs this will fail immediately without retry.
+        platform.delete_access_group(access_group=group_to_delete)   # If HTTPError occurs, this will fail immediately without retry.
 
 Disabling And Enabling Retries Globally
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

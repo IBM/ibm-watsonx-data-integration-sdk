@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -346,6 +360,7 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026">2.2.0 (December 2026)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#august-2026">2.1.0 (August 2026)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#july-2026">2.0.0 (July 2026)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#june-2026">1.3.1 (June 2026)</a></li>
@@ -370,6 +385,27 @@ document.write(`
   <section id="what-s-new">
 <span id="overview-release-notes"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">#</a></h1>
 <p>Below you will find release notes for each version of the <code class="docutils literal notranslate"><span class="pre">ibm-watsonx-data-integration</span></code> SDK as well as highlights of major features and/or fixes included in each release.</p>
+<section id="december-2026">
+<h2>2.2.0 (December 2026)<a class="headerlink" href="#december-2026" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>Dropped support for Python 3.10. The SDK now requires Python 3.11 or later.</p></li>
+<li><p>Added support for API key management in SaaS.</p>
+<p>See <a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html#access-control-api-keys"><span class="std std-ref">API Keys</span></a>.</p>
+</li>
+<li><p>Added support for creating and deleting access policies for users, access groups, service IDs and service-to-service subjects in SaaS.</p>
+<p>See <a class="reference internal" href="../06_access_control/saas_access_control/policies.html#access-control-policies"><span class="std std-ref">Policies</span></a>.</p>
+</li>
+<li><p>Added support for running streaming jobs in orchestration pipelines.</p>
+<p>See <a class="reference internal" href="../05_preparing_data/pipelines/index.html#preparing-data-pipelines-index"><span class="std std-ref">Orchestration Pipelines</span></a>.</p>
+</li>
+<li><p>Added support for force-deleting projects that are in an unrecoverable state with <code class="docutils literal notranslate"><span class="pre">Platform.delete_project(project,</span> <span class="pre">force=True)</span></code>.</p>
+<p>See <a class="reference internal" href="../04_projects/projects.html#projects-projects"><span class="std std-ref">Projects</span></a>.</p>
+</li>
+<li><p>Added support for new DataStage connectors and stages, including Microsoft SharePoint, and updated DataStage connection models.</p></li>
+<li><p>Added support for DataStage flow version management.</p></li>
+<li><p>Quality of life enhancements and bug fixes.</p></li>
+</ul>
+</section>
 <section id="august-2026">
 <h2>2.1.0 (August 2026)<a class="headerlink" href="#august-2026" title="Link to this heading">#</a></h2>
 <ul>
@@ -431,7 +467,7 @@ document.write(`
 <p>See <a class="reference internal" href="../04_projects/jobs.html#projects-jobs-run-logs"><span class="std std-ref">JobRun Logs</span></a>.</p>
 </li>
 <li><p>Fixed project asset ownership validation.</p>
-<p>See <a class="reference internal" href="../04_projects/projects.html#projects-projects"><span class="std std-ref">Projects</span></a></p>
+<p>See <a class="reference internal" href="../04_projects/projects.html#projects-projects"><span class="std std-ref">Projects</span></a>.</p>
 </li>
 <li><p>Python code generator enhancements and improvements.</p>
 <p>See <a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_batch.html#getting-started-and-tutorials-code-generation-batch"><span class="std std-ref">Code Generation (Batch)</span></a>,
@@ -564,7 +600,7 @@ and <a class="reference internal" href="../03_getting_started_and_tutorials/code
 <li><p>Added support for retrieving, adding, and removing members from AccessGroups.</p>
 <p>See <a class="reference internal" href="../06_access_control/index.html#access-control"><span class="std std-ref">Access Control</span></a>.</p>
 </li>
-<li><p>Engine and Environment API clients &amp; model moved under streaming flows service.</p>
+<li><p>Engine and Environment API clients &amp; models moved under streaming flows service.</p>
 <p>See <a class="reference internal" href="../04_projects/engines_streaming.html#projects-engines"><span class="std std-ref">Streaming Engines</span></a> and <a class="reference internal" href="../04_projects/environments_streaming.html#projects-environments-streaming"><span class="std std-ref">Streaming Environments</span></a>.</p>
 </li>
 <li><p>Access pattern updates for all resource IDs.</p></li>
@@ -651,6 +687,7 @@ and <a class="reference internal" href="../03_getting_started_and_tutorials/code
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#december-2026">2.2.0 (December 2026)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#august-2026">2.1.0 (August 2026)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#july-2026">2.0.0 (July 2026)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#june-2026">1.3.1 (June 2026)</a></li>

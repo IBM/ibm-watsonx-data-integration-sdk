@@ -131,6 +131,7 @@ One of the key benefits of data definitions is the ability to import them into s
 You can also import only specific fields by providing a list of field names to the ``field_names`` parameter:
 
 .. invisible-code-block: python
+
     >>> schema.fields = []
 
 .. code-block:: python

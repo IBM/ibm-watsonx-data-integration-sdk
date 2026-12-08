@@ -419,8 +419,8 @@ To disconnect stages, we have a similar trio of methods as for connecting:
 
 .. _preparing_data__streaming__chaining_stage_connect_disconnect:
 
-Chaining Stage's Connect and Disconnect Operations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Chaining Stage Connect and Disconnect Operations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Instead of connecting each stage one by one, it is possible to write everything in a single line of code by using chaining:
 

@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -370,7 +384,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicating-a-flow">Duplicating a Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deleting-a-flow">Deleting a Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validating-a-flow">Validating a Flow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-flow">Previewing a flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-flow">Previewing a Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-flows">Exporting Flows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-flows">Importing Flows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-error-records">Handling Error Records</a></li>
@@ -489,7 +503,7 @@ You can print the configuration and edit it similarly to a <code class="xref py 
 <p>By default, flows are automatically arranged when updated. This behavior can be controlled using the <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow.use_auto_arrange" title="ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow.use_auto_arrange"><code class="xref py py-meth docutils literal notranslate"><span class="pre">StreamingFlow.use_auto_arrange()</span></code></a> method.</p>
 <section id="automatic-arrangement-default-behavior">
 <h3>Automatic Arrangement (Default Behavior)<a class="headerlink" href="#automatic-arrangement-default-behavior" title="Link to this heading">#</a></h3>
-<p>When you create a new flow, automatic arrangement is enabled by default. This means stages will be automatically positioned based on their stages and links whenever the flow is updated:</p>
+<p>When you create a new flow, automatic arrangement is enabled by default. This means stages will be automatically positioned based on the flow topology whenever the flow is updated:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Create a flow - auto-arrange is enabled by default</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">streaming_flow_auto</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">create_flow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;My auto arranged flow&#39;</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="n">environment</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># ... add stages and connections ...</span>
@@ -826,7 +840,7 @@ The <code class="docutils literal notranslate"><span class="pre">issues</span></
 </div>
 </section>
 <section id="previewing-a-flow">
-<span id="preparing-data-streaming-flows-previewing-a-flow"></span><h2>Previewing a flow<a class="headerlink" href="#previewing-a-flow" title="Link to this heading">#</a></h2>
+<span id="preparing-data-streaming-flows-previewing-a-flow"></span><h2>Previewing a Flow<a class="headerlink" href="#previewing-a-flow" title="Link to this heading">#</a></h2>
 <p>In the UI, you can preview a flow by clicking the <strong>Preview</strong> icon.</p>
 <a class="reference internal image-reference" href="../../../_images/preview_flow_button.png"><img alt="Screenshot of the preview button." class="align-center" src="../../../_images/preview_flow_button.png" style="width: 100%;" />
 </a>
@@ -859,6 +873,7 @@ pass a list containing both <a class="reference internal" href="../../../api/mod
 <dl class="simple">
 <dt>You can set the following additional parameters:</dt><dd><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">with_plain_text_credentials</span></code> – export credentials in plain text. (only relevant to streaming flows)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with_dependencies</span></code> – include flow dependencies, such as parameter sets, in the ZIP file. (only relevant to streaming flows)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">destination</span></code> – specify the export location.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">stream</span></code> – stream the ZIP file data.</p></li>
 </ul>
@@ -886,14 +901,20 @@ specify the <code class="docutils literal notranslate"><span class="pre">source<
 </ul>
 </dd>
 </dl>
-<p>You can optionally import a flow’s associated jobs and connections alongside the flow itself using the
+<p>You can optionally import a flow’s associated connections, parameter sets and subflows alongside the flow itself using the
 <code class="docutils literal notranslate"><span class="pre">import_dependencies</span></code> parameter. Pass a list of
 <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingImportDependency" title="ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingImportDependency"><code class="xref py py-class docutils literal notranslate"><span class="pre">StreamingImportDependency</span></code></a>
 values to control which dependency types are included:</p>
 <ul class="simple">
-<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">StreamingImportDependency.JOB</span></code> — re-creates jobs that were associated with the exported flow.</p></li>
-<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">StreamingImportDependency.CONNECTION</span></code> — re-creates connections that were referenced by the exported flow.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StreamingImportDependency.CONNECTION</span></code> — re-creates connections that were referenced by the exported flow.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StreamingImportDependency.PARAMETER_SET</span></code> — re-creates parameter sets that were referenced by the exported flow.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StreamingImportDependency.SUBFLOW</span></code> — re-creates subflows that were referenced by the exported flow.</p></li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">StreamingImportDependency.JOB</span></code> is deprecated. Jobs can no longer be imported, so it is ignored
+(with a <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>) and will be removed in a future release.</p>
+</div>
 <p>The function returns either an imported <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow" title="ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow"><code class="xref py py-class docutils literal notranslate"><span class="pre">StreamingFlow</span></code></a>
 or a list of imported <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow" title="ibm_watsonx_data_integration.services.streamsets.models.flow_model.StreamingFlow"><code class="xref py py-class docutils literal notranslate"><span class="pre">StreamingFlow</span></code></a> objects.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_data_integration.services.streamsets.models.flow_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">StreamingImportDependency</span>
@@ -902,7 +923,7 @@ or a list of imported <a class="reference internal" href="../../../api/models.ht
 <span class="gp">... </span>    <span class="n">flow_type</span><span class="o">=</span><span class="s1">&#39;streaming&#39;</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">source</span><span class="o">=</span><span class="s1">&#39;flows_to_import.zip&#39;</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">conflict_resolution</span><span class="o">=</span><span class="s1">&#39;replace&#39;</span><span class="p">,</span>
-<span class="gp">... </span>    <span class="n">import_dependencies</span><span class="o">=</span><span class="p">[</span><span class="n">StreamingImportDependency</span><span class="o">.</span><span class="n">JOB</span><span class="p">,</span> <span class="n">StreamingImportDependency</span><span class="o">.</span><span class="n">CONNECTION</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">import_dependencies</span><span class="o">=</span><span class="p">[</span><span class="n">StreamingImportDependency</span><span class="o">.</span><span class="n">CONNECTION</span><span class="p">,</span> <span class="n">StreamingImportDependency</span><span class="o">.</span><span class="n">SUBFLOW</span><span class="p">],</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="go">StreamingFlow(name=&#39;dummy_flow&#39;, description=&#39;dummy_description&#39;, flow_id=&#39;...&#39;, engine_version=&#39;...&#39;)</span>
 </pre></div>
@@ -911,7 +932,7 @@ or a list of imported <a class="reference internal" href="../../../api/models.ht
 <section id="handling-error-records">
 <span id="preparing-data-streaming-flows-handling-error-records"></span><h2>Handling Error Records<a class="headerlink" href="#handling-error-records" title="Link to this heading">#</a></h2>
 <p>To edit error record handling in the UI, click the gear icon in the top-right corner of the screen on a flow’s edit page.</p>
-<a class="reference internal image-reference" href="../../../_images/save_flow_button.png"><img alt="Screenshot of opening a flow settings." class="align-center" src="../../../_images/save_flow_button.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../../../_images/save_flow_button.png"><img alt="Screenshot of opening the flow settings." class="align-center" src="../../../_images/save_flow_button.png" style="width: 100%;" />
 </a>
 <p>This opens a new pop-up window with a tab for <code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">records</span></code> on the left. This will let you adjust the error record handling for the flow.</p>
 <a class="reference internal image-reference" href="../../../_images/flow_settings.png"><img alt="Screenshot of flow settings." class="align-center" src="../../../_images/flow_settings.png" style="width: 100%;" />
@@ -930,7 +951,7 @@ In the SDK, these equate to <code class="docutils literal notranslate"><span cla
 You need to pass either the <code class="docutils literal notranslate"><span class="pre">label</span></code> or the <code class="docutils literal notranslate"><span class="pre">name</span></code> of the new error stage. You can also optionally pass the new stage’s <code class="docutils literal notranslate"><span class="pre">library</span></code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>All error stages other than <code class="docutils literal notranslate"><span class="pre">Discard</span></code> will have configuration options for you to customize your experience.</p>
+<p>All error stages other than <code class="docutils literal notranslate"><span class="pre">Discard</span></code> will have configuration options that you can customize.</p>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">write_to_file</span> <span class="o">=</span> <span class="n">new_flow</span><span class="o">.</span><span class="n">set_error_stage</span><span class="p">(</span><span class="s1">&#39;Write to File&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">write_to_file</span><span class="o">.</span><span class="n">configuration</span><span class="p">[</span><span class="s1">&#39;directory&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;/path/to/some/directory&#39;</span>
@@ -1056,7 +1077,7 @@ This method establishes a relationship between the flow and the parameter set, a
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicating-a-flow">Duplicating a Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deleting-a-flow">Deleting a Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validating-a-flow">Validating a Flow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-flow">Previewing a flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-flow">Previewing a Flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-flows">Exporting Flows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-flows">Importing Flows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-error-records">Handling Error Records</a></li>

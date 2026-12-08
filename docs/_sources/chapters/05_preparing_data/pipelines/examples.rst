@@ -43,7 +43,7 @@ and :py:meth:`~ibm_watsonx_data_integration.services.pipelines.cel.CEL.expr` for
     Always call ``.evaluate()`` on a CEL expression before passing it to a component or a ``dsl.If`` condition.
 
 
-For the full list of avialabe methods see the :py:class:`~ibm_watsonx_data_integration.services.pipelines.cel.CELExpression` API reference.
+For the full list of available methods see the :py:class:`~ibm_watsonx_data_integration.services.pipelines.cel.CELExpression` API reference.
 
 
 .. _preparing_data__pipelines__examples__user_variables:

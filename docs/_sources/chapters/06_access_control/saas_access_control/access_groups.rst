@@ -74,8 +74,8 @@ This method returns an :py:class:`~ibm_watsonx_data_integration.cpd_models.acces
 
 .. code-block:: python
 
-    >>> platform.access_groups.get(name='Developers')
-    AccessGroup(name='Developers', description='access group for Developers')
+    >>> platform.access_groups.get(name='Users')
+    AccessGroup(name='Users', description='')
 
 .. _access_control__access_groups__update__an_access_group:
 

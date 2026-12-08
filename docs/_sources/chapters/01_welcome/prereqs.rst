@@ -9,7 +9,7 @@ For a smooth installation and optimal user experience, please review the prerequ
 
 In order to begin using the SDK, there are a few prerequisites that must be fulfilled:
 
-* A Python 3.10+ interpreter and the pip package manager must both be installed on the machine where the SDK will be used.
+* A Python 3.11+ interpreter and the pip package manager must both be installed on the machine where the SDK will be used.
   For additional details on the pip package manager as well as installation instructions, please refer to the `pip documentation <https://pip.pypa.io/en/stable/>`_.
 * The ``ibm-watsonx-data-integration`` package must be :ref:`installed <installation>` on the machine where you plan to execute SDK code.
 * You must have an account with access to the watsonx.data integration platform and an ``IAM API key`` created on that account to :ref:`authenticate <getting_started_and_tutorials__authentication>` from the SDK.

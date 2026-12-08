@@ -102,7 +102,7 @@ jobs-and-job-runs
 
 **URI**: ``skill://jobs-and-job-runs/SKILL.md``
 
-**Description**: Creating, managing, and monitoring jobs and job runs in IBM watsonx.data integration.
+**Description**: Creating, managing, and monitoring jobs and job runs in IBM watsonx.data Integration.
 
 **What It Covers**:
 

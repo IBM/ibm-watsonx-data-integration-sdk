@@ -163,7 +163,7 @@ Retrieving the Engine Installation Command
 
 To start and run the Engine defined by an Environment, you need to retrieve the installation command for that Environment and execute it on the machine where you want the Engine to run.
 
-In the UI, you can retrieve the run command by navigating to the **Manage -> StreamSets**.
+In the UI, you can retrieve the run command by navigating to **Manage -> StreamSets**.
 
 .. image:: /_static/images/environment/get_run_command.png
    :alt: Screenshot of the Environment update form in the UI

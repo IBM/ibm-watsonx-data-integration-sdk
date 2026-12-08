@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -550,7 +564,7 @@ to declare environment variables that are set in the executable’s environment 
 </section>
 <section id="configuring-exit-codes">
 <span id="preparing-data-batch-wrapped-stages-exit-codes"></span><h2>Configuring Exit Codes<a class="headerlink" href="#configuring-exit-codes" title="Link to this heading">#</a></h2>
-<p>You can add failure and success codes to the wrapped stage as well but you cannot add both at the same time. If <code class="docutils literal notranslate"><span class="pre">all_exit_codes_successful</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> (the default), use <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_failure_code" title="ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_failure_code"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_failure_code()</span></code></a>.
+<p>You can add failure and success codes to the wrapped stage as well, but you cannot add both at the same time. If <code class="docutils literal notranslate"><span class="pre">all_exit_codes_successful</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> (the default), use <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_failure_code" title="ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_failure_code"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_failure_code()</span></code></a>.
 If it is <code class="docutils literal notranslate"><span class="pre">False</span></code>, use <a class="reference internal" href="../../../api/models.html#ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_success_code" title="ibm_watsonx_data_integration.services.datastage.models.components.wrapped_stage.WrappedStage.add_success_code"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_success_code()</span></code></a>.</p>
 <p><strong>Failure codes</strong>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">wrapped_stage</span><span class="o">.</span><span class="n">add_failure_code</span><span class="p">(</span><span class="s1">&#39;CODE_NAME_1&#39;</span><span class="p">)</span>
@@ -573,7 +587,7 @@ If it is <code class="docutils literal notranslate"><span class="pre">False</spa
 <section id="generating-a-wrapped-stage">
 <span id="preparing-data-batch-wrapped-stages-generating"></span><h2>Generating a Wrapped Stage<a class="headerlink" href="#generating-a-wrapped-stage" title="Link to this heading">#</a></h2>
 <p>Before a wrapped stage can be used in a batch flow, it must be <strong>generated</strong>. Generation compiles the stage’s
-configuration into a usable DataStage stage type that the flow editor recognises. This is a separate step
+configuration into a usable DataStage stage type that the flow editor recognizes. This is a separate step
 from saving — updating the asset persists the configuration, but generation is what makes the stage
 available for use in flows.</p>
 <p>In the UI, these are two distinct buttons on the wrapped stage editor:</p>

@@ -81,7 +81,7 @@ Next, make in-memory changes to the object and pass it to the :py:meth:`Platform
     <Response [200]>
     >>> updated_role = platform.roles.get(role_id=new_role.id)
     >>> updated_role
-    RoleOnPrem(role_id='12345' role_name='updated role name')
+    RoleOnPrem(role_id='12345', role_name='updated role name')
 
 .. skip: end
 

@@ -77,7 +77,7 @@ You can filter roles by using the :py:meth:`Platform.roles.get_all() <ibm_watson
     Role(display_name='New Role', role_type='custom_role', actions=['iam-groups.groups.update'])
 
 
-.. note ::
+.. note::
     If you are trying to retrieve a single role, please use ``display_name`` instead of passing ``role_id``.
 
 
@@ -136,3 +136,6 @@ Then, pass the object to the :py:meth:`Platform.delete_role() <ibm_watsonx_data_
 
     >>> platform.delete_role(role_to_delete)
     <Response [204]>
+
+.. seealso::
+    To assign a role to a user, access group, or service ID via a policy, see :ref:`access_control__policies`.

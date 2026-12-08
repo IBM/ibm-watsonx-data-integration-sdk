@@ -25,12 +25,12 @@ Uploading a File
 In the UI, you can upload a new File by navigating to **Overview -> Add data to work with**.
 
 .. image:: /_static/images/files/upload_file.png
-   :alt: Screenshot of the File uploading in the UI - Step 1
+   :alt: Screenshot of the File upload in the UI - Step 1
    :align: center
    :width: 100%
 
 .. image:: /_static/images/files/upload_file2.png
-   :alt: Screenshot of the File uploading in the UI - Step 2
+   :alt: Screenshot of the File upload in the UI - Step 2
    :align: center
    :width: 100%
 
@@ -56,7 +56,7 @@ Retrieving an existing File
 In the UI, you can view Files by navigating to **Assets -> Data -> Data assets**.
 
 .. image:: /_static/images/files/get_files.png
-   :alt: Screenshot of the File downloading in the UI
+   :alt: Screenshot of the File download in the UI
    :align: center
    :width: 100%
 
@@ -90,7 +90,7 @@ This property returns a :py:class:`~ibm_watsonx_data_integration.cpd_models.conn
     In the UI, you can download a File by navigating to **Assets -> Data -> Data assets**.
 
     .. image:: /_static/images/files/download_file.png
-       :alt: Screenshot of the File downloading in the UI
+       :alt: Screenshot of the File download in the UI
        :align: center
        :width: 100%
 

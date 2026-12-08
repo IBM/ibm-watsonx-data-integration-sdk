@@ -23,7 +23,7 @@ In the UI, you can view all service IDs in the current account by **Top left ham
    :width: 100%
 
 
-In the SDK, service IDs can be retrieved using :py:attr:`Platform.service_ids <ibm_watsonx_data_integration.platform.Platform.service_ids>` property.
+In the SDK, service IDs can be retrieved using the :py:attr:`Platform.service_ids <ibm_watsonx_data_integration.platform.Platform.service_ids>` property.
 This property returns a :py:class:`~ibm_watsonx_data_integration.cpd_models.service_id_model.ServiceIDs` object.
 
 .. code-block:: python

@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -353,18 +367,23 @@ document.write(`
 <p>To interact with the watsonx.data integration platform, instantiate the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.platform.Platform" title="ibm_watsonx_data_integration.platform.Platform"><code class="xref py py-class docutils literal notranslate"><span class="pre">ibm_watsonx_data_integration.platform.Platform</span></code></a> class.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">Platform</span></code> object serves as the entry point for accessing all major functionality in the SDK, including service instances, environments, flows, and more.</p>
 <p>You must provide a valid authentication object (such as an instance of <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.common.auth.IAMAuthenticator" title="ibm_watsonx_data_integration.common.auth.IAMAuthenticator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ibm_watsonx_data_integration.common.auth.IAMAuthenticator</span></code></a>) when initializing the platform object.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>If you do not specify <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code>, the SDK defaults to <code class="docutils literal notranslate"><span class="pre">'https://api.dataplatform.cloud.ibm.com'</span></code>. For any other region, set <code class="docutils literal notranslate"><span class="pre">base_api_url</span></code> to the appropriate regional endpoint.</p>
-</div>
+<p>The recommended way to specify your deployment region is via the <code class="docutils literal notranslate"><span class="pre">region</span></code> parameter, which accepts an
+<code class="xref py py-class docutils literal notranslate"><span class="pre">IBMCloudRegion</span></code> or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">AWSRegion</span></code> enum value and sets all required URLs automatically.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_data_integration.platform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Platform</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">platform</span> <span class="o">=</span> <span class="n">Platform</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="n">base_api_url</span><span class="o">=</span><span class="s1">&#39;https://api.ca-tor.dai.cloud.ibm.com&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_data_integration.common.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">IBMCloudRegion</span><span class="p">,</span> <span class="n">AWSRegion</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># IBM Cloud SaaS</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">platform</span> <span class="o">=</span> <span class="n">Platform</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="n">IBMCloudRegion</span><span class="o">.</span><span class="n">TORONTO</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># AWS deployment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">platform</span> <span class="o">=</span> <span class="n">Platform</span><span class="p">(</span><span class="n">auth</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="n">AWSRegion</span><span class="o">.</span><span class="n">US_EAST</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Once you have created the <code class="docutils literal notranslate"><span class="pre">Platform</span></code> object, you can begin interacting with the watsonx.data integration platform.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When connecting to an on-premises deployment, specify your cluster’s URL using the <cite>base_url</cite> parameter and provide your authenticator object through the <cite>auth</cite> parameter as usual.</p>
+<p>When connecting to an on-premises deployment, specify your cluster’s URL using the <code class="docutils literal notranslate"><span class="pre">base_url</span></code> parameter and provide your authenticator object through the <code class="docutils literal notranslate"><span class="pre">auth</span></code> parameter as usual.</p>
 </div>
 </section>
 

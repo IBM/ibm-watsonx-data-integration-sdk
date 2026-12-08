@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -371,6 +385,7 @@ document.write(`
 <li><p>Streaming (StreamSets)</p></li>
 <li><p>Batch (DataStage)</p></li>
 <li><p>UDI (Unstructured Data Integration)</p></li>
+<li><p>Orchestration Pipelines</p></li>
 </ul>
 </li>
 <li><p>DataStage NextGen</p></li>
@@ -378,28 +393,21 @@ document.write(`
 </section>
 <section id="on-premise-support">
 <h2>On-Premise Support<a class="headerlink" href="#on-premise-support" title="Link to this heading">#</a></h2>
-<p>For software deployments, the SDK is compatible with watsonx.data integration and DataStage NextGen on Cloud Pak for Data (CP4D). We currently support the following versions:</p>
+<p>For on-premises deployments, the SDK is compatible with watsonx.data integration and DataStage NextGen on Cloud Pak for Data (CP4D). We currently support the following versions:</p>
 <ul class="simple">
-<li><p>watsonx.data integration (CP4D 5.4.x)</p>
+<li><p>watsonx.data integration (CP4D 5.4.0 and above)</p>
 <ul>
 <li><p>Batch (DataStage)</p></li>
 <li><p>Streaming (StreamSets)</p></li>
 <li><p>UDI (Unstructured Data Integration)</p></li>
+<li><p>Orchestration Pipelines</p></li>
 </ul>
 </li>
-<li><p>DataStage NextGen</p>
-<ul>
-<li><p>CP4D 5.4</p></li>
-<li><p>CP4D 5.3</p></li>
-<li><p>CP4D 5.2</p></li>
-<li><p>CP4D 5.1</p></li>
-<li><p>CP4D 5.0</p></li>
-</ul>
-</li>
+<li><p>DataStage NextGen (CP4D 5.0.0 and above)</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Connector Availability:</strong> While the core SDK is compatible with all versions listed above, access to specific connectors may be limited on older versions of CP4D. We recommend using the latest version (5.4) to ensure access to the full suite of available data connectors and performance optimizations.</p>
+<p><strong>Connector Availability:</strong> While the core SDK is compatible with all versions listed above, access to specific connectors may be limited on older versions of CP4D. We recommend using the latest version of CP4D to ensure access to the full suite of available data connectors and performance optimizations. Note that stage properties can change between DataStage versions; using a newer version of the SDK with an older version of DataStage may cause compatibility issues.</p>
 </div>
 </section>
 </section>

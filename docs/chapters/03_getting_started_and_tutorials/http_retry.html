@@ -48,7 +48,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/03_getting_started_and_tutorials/http_retry';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Integration Assets" href="../04_projects/index.html" />
+    <link rel="next" title="Processing a Collection in Parallel" href="parallel_processing.html" />
     <link rel="prev" title="Code Generation for Connections" href="code_generation_connections.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -390,9 +404,6 @@ document.write(`
                   
   <section id="http-retry-management">
 <h1>HTTP Retry Management<a class="headerlink" href="#http-retry-management" title="Link to this heading">#</a></h1>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.1.0.</span></p>
 </div>
@@ -623,7 +634,7 @@ context manager with the <code class="docutils literal notranslate"><span class=
 <span class="c1"># Disable retry for this operation</span>
 <span class="k">with</span> <span class="n">no_retry_on_http_error</span><span class="p">():</span>
     <span class="n">group_to_delete</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">access_groups</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Test Access Group&#39;</span><span class="p">)</span>
-    <span class="n">platform</span><span class="o">.</span><span class="n">delete_access_group</span><span class="p">(</span><span class="n">access_group</span><span class="o">=</span><span class="n">group_to_delete</span><span class="p">)</span>   <span class="c1"># If HTTPError occurs this will fail immediately without retry.</span>
+    <span class="n">platform</span><span class="o">.</span><span class="n">delete_access_group</span><span class="p">(</span><span class="n">access_group</span><span class="o">=</span><span class="n">group_to_delete</span><span class="p">)</span>   <span class="c1"># If HTTPError occurs, this will fail immediately without retry.</span>
 </pre></div>
 </div>
 </section>
@@ -764,11 +775,11 @@ temporary override by using context managers without affecting other threads.</p
       </div>
     </a>
     <a class="right-next"
-       href="../04_projects/index.html"
+       href="parallel_processing.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Integration Assets</p>
+        <p class="prev-next-title">Processing a Collection in Parallel</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

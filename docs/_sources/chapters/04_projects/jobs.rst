@@ -57,9 +57,25 @@ This method returns a :py:class:`~ibm_watsonx_data_integration.cpd_models.job_mo
     >>> job
     Job(name='Test Job', ...)
 
-You can override parameter set values at job creation time by passing a dictionary to ``runtime_parameters``.
-The dictionary keys should be in the format ``"parameter_set_name.parameter_name"`` for external parameters,
-or just ``"parameter_name"`` for local parameters:
+You can override parameter set values or set a default value set at job creation time by passing a dictionary to ``runtime_parameters``.
+
+To select a default :ref:`value set <preparing_data__parameter_sets__adding_value_sets>` for a parameter set, pass the parameter set name (no dot) as the key and the value set name as the value:
+
+.. code-block:: python
+
+    >>> # Create a job with a default value set
+    >>> job_with_value_set = project.create_job(
+    ...     flow=batch_flow_with_parameters,
+    ...     name='Test Job with Value Set',
+    ...     description='Job configured with a default value set',
+    ...     runtime_parameters={
+    ...         'myparamset': 'value_set_1'
+    ...     }
+    ... )
+    >>> job_with_value_set
+    Job(name='Test Job with Value Set', ...)
+
+To override individual parameter values, use ``"parameter_set_name.parameter_name"`` for external parameters, or just ``"parameter_name"`` for local parameters:
 
 .. code-block:: python
 
@@ -161,7 +177,7 @@ Editing runtime settings (Batch)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Batch flow jobs have runtime settings you can edit per job.
-In the UI, you can change runtime settings in the same location where you :ref:`update a job<projects__jobs__updating_a_job>`.
+In the UI, you can change runtime settings in the same location where you :ref:`update a job <projects__jobs__updating_a_job>`.
 Batch flows include additional settings.
 
 .. image:: /_static/images/jobs/job_details_page_update_job.jpeg
@@ -219,6 +235,8 @@ In the SDK, you can call the :py:meth:`~ibm_watsonx_data_integration.cpd_models.
     <Response [200]>
 
 
+.. _projects__jobs__starting_a_job:
+
 Starting a Job
 ~~~~~~~~~~~~~~
 
@@ -247,7 +265,29 @@ This method returns a :py:class:`~ibm_watsonx_data_integration.cpd_models.job_mo
 
 You can override parameter values for a specific job run by passing a dictionary to ``runtime_parameters``.
 This allows you to run the same job with different parameter values without modifying the job itself.
-The dictionary keys should be in the format ``"parameter_set_name.parameter_name"`` for external parameters,
+
+**Selecting a value set per run**
+
+To activate a named :ref:`value set <preparing_data__parameter_sets__adding_value_sets>` for a single run
+without permanently changing the job definition, pass the parameter set name (no dot) as the key and the
+value set name as the value:
+
+.. code-block:: python
+
+    >>> # Select a value set for a single run — does not mutate the job definition
+    >>> job_run_with_value_set = job_with_runtime_parameters.start(
+    ...     name='Test Job Run with Value Set',
+    ...     runtime_parameters={'myparamset': 'value_set_1'}
+    ... )
+    >>> job_run_with_value_set
+    JobRun(...job_name='Test Job with Parameters'...)
+
+Compare this with :py:meth:`~ibm_watsonx_data_integration.cpd_models.job_model.Job.edit_configuration`
+using ``parameter_value_sets``, which sets a persistent default on the job itself.
+
+**Overriding individual parameters**
+
+To override the value of a single parameter, use ``"parameter_set_name.parameter_name"`` for external parameters,
 or just ``"parameter_name"`` for local parameters:
 
 .. code-block:: python
@@ -264,6 +304,22 @@ or just ``"parameter_name"`` for local parameters:
     >>> job_run_with_runtime_parameters
     JobRun(...job_name='Test Job with Parameters'...)
 
+Both forms can be combined in a single call. The individual parameter override is applied on top of the
+selected value set:
+
+.. code-block:: python
+
+    >>> # Select a value set and also override one of its parameters in the same run
+    >>> job_run_mixed = batch_job.start(
+    ...     name='Test Job Run Mixed',
+    ...     runtime_parameters={
+    ...         'myparamset':'value_set_1',
+    ...         'myparamset.param1':'special_value',
+    ...     }
+    ... )
+    >>> job_run_mixed
+    JobRun(...job_name='batch_job'...)
+
 Retrieving a Job Run
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -277,7 +333,7 @@ To view job runs in the UI, go to the **Jobs** tab, select a job, and open the *
 |
 
 In the SDK, job runs can be retrieved using the :py:class:`~ibm_watsonx_data_integration.cpd_models.job_model.Job.job_runs` property.
-You can filter the returned jobs by ``space_id`` and ``state`` attributes.
+You can filter the returned job runs by ``space_id`` and ``state`` attributes.
 This property returns a :py:class:`~ibm_watsonx_data_integration.cpd_models.job_model.JobRuns` object.
 
 .. code-block:: python
@@ -565,7 +621,7 @@ The metrics include:
     >>> streaming_job_run = streaming_job.start(name='Streaming Metrics Job Run')
     >>> _ = wait_for_expected_state(streaming_job, streaming_job_run, [JobRunState.Running])
     >>> streaming_job_run = streaming_job.job_runs.get(job_run_id=streaming_job_run.job_run_id)
-    >>> time.sleep(10)  # Need sometime for backend processing, not ideal should be updated in the future
+    >>> time.sleep(10)  # Needs some time for backend processing, not ideal, should be updated in the future
     >>> streaming_job_run = streaming_job.job_runs.get(job_run_id=streaming_job_run.job_run_id)
     >>> metrics = streaming_job_run.metrics
 

@@ -15,27 +15,23 @@ The SDK is fully supported across all global data centers and regional deploymen
   * Streaming (StreamSets)
   * Batch (DataStage)
   * UDI (Unstructured Data Integration)
+  * Orchestration Pipelines
 
 * DataStage NextGen
 
 On-Premise Support
 ~~~~~~~~~~~~~~~~~~
 
-For software deployments, the SDK is compatible with watsonx.data integration and DataStage NextGen on Cloud Pak for Data (CP4D). We currently support the following versions:
+For on-premises deployments, the SDK is compatible with watsonx.data integration and DataStage NextGen on Cloud Pak for Data (CP4D). We currently support the following versions:
 
-* watsonx.data integration (CP4D 5.4.x)
+* watsonx.data integration (CP4D 5.4.0 and above)
 
   * Batch (DataStage)
   * Streaming (StreamSets)
   * UDI (Unstructured Data Integration)
+  * Orchestration Pipelines
 
-* DataStage NextGen
-
-  * CP4D 5.4
-  * CP4D 5.3
-  * CP4D 5.2
-  * CP4D 5.1
-  * CP4D 5.0
+* DataStage NextGen (CP4D 5.0.0 and above)
 
 .. note::
-   **Connector Availability:** While the core SDK is compatible with all versions listed above, access to specific connectors may be limited on older versions of CP4D. We recommend using the latest version (5.4) to ensure access to the full suite of available data connectors and performance optimizations.
+   **Connector Availability:** While the core SDK is compatible with all versions listed above, access to specific connectors may be limited on older versions of CP4D. We recommend using the latest version of CP4D to ensure access to the full suite of available data connectors and performance optimizations. Note that stage properties can change between DataStage versions; using a newer version of the SDK with an older version of DataStage may cause compatibility issues.

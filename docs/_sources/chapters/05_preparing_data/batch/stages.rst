@@ -96,12 +96,12 @@ Remove a Stage from a Flow
 In the UI, you can click the three dots at the top right of the stage and then click the delete button in the menu.
 
 .. image:: /_static/images/stages/remove_batch_stage.png
-   :alt: Screenshot for adding a stage.
+   :alt: Screenshot for removing a stage.
    :align: center
    :width: 40%
 
 
-In the SDK, you can remove a stage from a flow using the :py:meth:`BatchFlow.remove_stage() <ibm_watsonx_data_integration.services.datastage.models.flow.batch_flow.BatchFlow.remove_stage>` method
+In the SDK, you can remove a stage from a flow using the :py:meth:`BatchFlow.remove_stage() <ibm_watsonx_data_integration.services.datastage.models.flow.batch_flow.BatchFlow.remove_stage>` method,
 and passing it an instance of :py:class:`~ibm_watsonx_data_integration.services.datastage.models.flow.dag.StageNode`.
 
 All stages connected to this stage will be disconnected by this action.
@@ -157,6 +157,87 @@ This method connects two stages and returns the link created between them.
     >>> link = row_gen.connect_output_to(peek)
 
 
+.. _preparing_data__batch__reference_and_reject_links:
+
+Reference and Reject Links
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Every link is a primary link by default. A Lookup stage reads its lookup table from a reference link, and stages such as Lookup can send the rows they cannot process to a reject link.
+In the SDK, mark a link with the :py:meth:`Link.reference() <ibm_watsonx_data_integration.services.datastage.models.flow.dag.Link.reference>` or :py:meth:`Link.reject() <ibm_watsonx_data_integration.services.datastage.models.flow.dag.Link.reject>` method.
+Both methods change the link and return it.
+
+A Lookup stage matches rows with its ``lookup_derivation`` property. Each entry names a reference link and lists the key derivations for it: ``key_expression`` is the primary-link column, ``key_column`` is the reference-link column, and ``key_type`` is ``'0'`` for an equality key.
+Set ``lookup_failure`` to ``LOOKUP.LookupFail.reject`` to send unmatched primary rows to the reject link.
+
+.. skip: start 'shows configuration only; covered by unit tests'
+
+.. code-block:: python
+
+    >>> from ibm_watsonx_data_integration.services.datastage.models.enums import LOOKUP
+    >>> from ibm_watsonx_data_integration.services.datastage.models.stage_models.complex_stages.lookup import LookupDerivation
+    >>> orders = batch_flow.add_stage('Row Generator', 'Orders')
+    >>> customers = batch_flow.add_stage('Row Generator', 'Customers')
+    >>> lookup = batch_flow.add_stage('Lookup', 'Lookup_Customer')
+    >>> matched = batch_flow.add_stage('Peek', 'Peek_Matched')
+    >>> unmatched = batch_flow.add_stage('Peek', 'Peek_Unmatched')
+    >>> orders_link = orders.connect_output_to(lookup)
+    >>> orders_link.name = 'Link_Orders'
+    >>> customers_link = customers.connect_output_to(lookup).reference()
+    >>> customers_link.name = 'Link_Customers'
+    >>> matched_link = lookup.connect_output_to(matched)
+    >>> unmatched_link = lookup.connect_output_to(unmatched).reject()
+    >>> lookup.configuration.lookup_derivation = [
+    ...     LookupDerivation(
+    ...         reference_link='Link_Customers',
+    ...         derivations=[{'key_expression': 'CUSTOMER_ID', 'key_type': '0', 'key_column': 'CUSTOMER_ID'}],
+    ...         lookup_failure=LOOKUP.LookupFail.reject,
+    ...     )
+    ... ]
+
+.. skip: end
+
+
+.. _preparing_data__batch__input_link_ordering:
+
+Ordering the Input Links of a Stage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some stages give each input link a role, such as the left and the right side of a Join.
+By default, the SDK assigns the roles in the order in which you connect the links: the first link you connect gets the first role.
+The order in which you add the stages does not matter.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Stage
+     - Roles in their default order
+   * - Join
+     - ``Left``, then ``Intermediate 1``, ``Intermediate 2`` and so on, then ``Right``
+   * - Lookup
+     - ``Primary``, then ``Lookup 1``, ``Lookup 2`` and so on. The primary link always comes first, and the reference links keep the order in which you connected them.
+   * - Merge
+     - ``Main``, then ``Update 1``, ``Update 2`` and so on
+   * - Change Capture
+     - ``Before``, then ``After``
+   * - Change Apply
+     - ``Before``, then ``Change``
+
+To choose the roles yourself, set the stage's ``inputlink_ordering_list`` property to one entry per input link. Each entry has a ``link_label`` from the table and the ``link_name`` of the link.
+Labels are not case-sensitive. If the list does not name every input link exactly once, the SDK logs a warning and uses the default order.
+
+.. skip: start 'shows configuration only; covered by unit tests'
+
+.. code-block:: python
+
+    >>> join = batch_flow.add_stage('Join', 'Join_Orders_Customers')
+    >>> join.configuration.inputlink_ordering_list = [
+    ...     {'link_label': 'Left', 'link_name': 'Link_Orders'},
+    ...     {'link_label': 'Right', 'link_name': 'Link_Customers'},
+    ... ]
+
+.. skip: end
+
+
 .. _preparing_data__batch__editing_stage_configuration:
 
 Editing a Stage's Configuration
@@ -182,6 +263,43 @@ This property returns an object containing all of that stage's properties. The c
     }
     >>> row_gen.configuration.records = 5
     >>> row_gen.configuration["runtime_column_propagation"] = False
+
+Properties with a fixed set of choices are enums. You can set them with an enum member, such as ``AGGREGATOR.Method.hash``, or with its string value, such as ``'hash'``.
+
+
+.. _preparing_data__batch__aggregator_calculations:
+
+Configuring Aggregator Calculations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An Aggregator stage groups rows by its ``key_properties``. Its ``selection`` property sets what it does with each group: ``reduce`` calculates values from columns, ``rereduce`` recalculates summary columns, and ``countField`` counts rows.
+Describe each calculation with the model classes in the ``complex_stages.aggregator`` module, or with dictionaries that use the same names.
+A ``ReduceProperties`` item names one input column in ``reduce`` and the output column of each calculation, such as ``sum`` or ``max``.
+
+.. skip: start 'shows configuration only; covered by unit tests'
+
+.. code-block:: python
+
+    >>> from ibm_watsonx_data_integration.services.datastage.models.enums import AGGREGATOR
+    >>> from ibm_watsonx_data_integration.services.datastage.models.stage_models.complex_stages.aggregator import (
+    ...     CountFieldProperties,
+    ...     KeySubProperties,
+    ...     ReduceProperties,
+    ... )
+    >>> totals = batch_flow.add_stage('Aggregator', 'Aggregator_Totals')
+    >>> totals.configuration.key_properties = [KeySubProperties(key='GRP')]
+    >>> totals.configuration.method = AGGREGATOR.Method.hash
+    >>> totals.configuration.selection = AGGREGATOR.Selection.reduce
+    >>> totals.configuration.reduce_properties = [
+    ...     ReduceProperties(reduce='AMT', sum='AMT_SUM'),
+    ...     ReduceProperties(reduce='QTY', max='QTY_MAX'),
+    ... ]
+    >>> counts = batch_flow.add_stage('Aggregator', 'Aggregator_Counts')
+    >>> counts.configuration.key_properties = [KeySubProperties(key='GRP')]
+    >>> counts.configuration.selection = AGGREGATOR.Selection.countField
+    >>> counts.configuration.count_field_properties = [CountFieldProperties(countField='ROW_COUNT')]
+
+.. skip: end
 
 
 .. _preparing_data__batch__adding_comments_and_annotations:

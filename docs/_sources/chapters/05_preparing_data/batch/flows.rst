@@ -46,7 +46,7 @@ Retrieving Flows
 
 Flows can be retrieved through a :py:class:`~ibm_watsonx_data_integration.cpd_models.project_model.Project` object using the
 :py:attr:`Project.flows <ibm_watsonx_data_integration.cpd_models.project_model.Project.flows>` property.
-If you wish to only retrieve batch flows use the :py:meth:`Project.flows.get_all() <ibm_watsonx_data_integration.common.models.CollectionModel.get_all>` method to filter by ``flow_type``.
+If you wish to only retrieve batch flows, use the :py:meth:`Project.flows.get_all() <ibm_watsonx_data_integration.common.models.CollectionModel.get_all>` method to filter by ``flow_type``.
 You can also retrieve a single flow using the :py:meth:`Project.flows.get() <ibm_watsonx_data_integration.common.models.CollectionModel.get>` method which takes in unique identifiers such as the ``flow_id`` or ``name``.
 
 
@@ -92,7 +92,7 @@ Deleting a Flow
 Compiling a Flow
 ~~~~~~~~~~~~~~~~
 
-In the UI, you can compile a batch flow by hitting the 'Compile' icon to compile the flow.
+In the UI, you can compile a batch flow by clicking the 'Compile' icon.
 Compiling is required before running a flow, so pressing the 'Run' icon in the UI will automatically compile first.
 
 .. image:: /_static/images/flows/compile_batch_flow.png
@@ -116,7 +116,7 @@ By default, flows are automatically arranged when updated. This behavior can be 
 Automatic Arrangement (Default Behavior)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When you create a new flow, automatic arrangement is enabled by default. This means stages will be automatically positioned based on their stages and links whenever the flow is updated:
+When you create a new flow, automatic arrangement is enabled by default. This means stages will be automatically positioned based on the flow topology whenever the flow is updated:
 
 .. code-block:: python
 
@@ -191,6 +191,9 @@ In this tab, you can choose which value set to use for your parameter sets or ch
    :width: 100%
 
 In the SDK, there are a few different methods for changing runtime parameters.
+Runtime parameters are stored in a batch job, not in the flow asset itself.
+For runtime parameters to take effect, a job named ``<flow_name>.DataStage job`` must exist in the project.
+Create this job using :py:meth:`Project.create_job() <ibm_watsonx_data_integration.cpd_models.project_model.Project.create_job>` after modifying the flow.
 
 :py:meth:`BatchFlow.set_runtime_value_set() <ibm_watsonx_data_integration.services.datastage.models.flow.batch_flow.BatchFlow.set_runtime_value_set>` takes in the ``parameter_set_name`` and the ``value_set_name`` you want to use for that parameter set.
 
@@ -206,18 +209,23 @@ In the SDK, there are a few different methods for changing runtime parameters.
     >>> batch_flow_with_parameters.set_runtime_value_set(parameter_set_name='myparamset', value_set_name='value_set_1')
     >>> batch_flow_with_parameters.set_runtime_parameter_value(parameter_set_name='myparamset', parameter_name='param1', value='default')
     >>> batch_flow_with_parameters.set_runtime_local_parameter(local_parameter_name='localparam1', value='random')
+    >>> batch_job_with_runtime_settings = project.create_job(
+    ...     flow=batch_flow_with_parameters,
+    ...     name=f'{batch_flow_with_parameters.name}.DataStage job',
+    ... )
 
 .. skip: end
 
 .. warning::
-   Changes to runtime parameters may not appear in the UI. If you are strictly using the SDK, this will not be a problem.
+   If the job does not follow the ``<flow_name>.DataStage job`` naming pattern, runtime parameter changes may not
+   appear correctly in the flow runtime settings UI. If you are strictly using the SDK, this will not be a problem.
 
 .. _preparing_data__batch__flows__setting_runtime_settings_of_a_flow:
 
 Setting Runtime Settings of a Flow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the same settings window mentioned in the previous section, there is another tab called Run. In this tab there are runtime settings that you can change for a flow. There is also an NLS and Format tab but these are not implemented in the SDK yet.
+In the same settings window mentioned in the previous section, there is another tab called Run. In this tab there are runtime settings that you can change for a flow. There is also an NLS and Format tab, but these are not implemented in the SDK yet.
 These settings include the environment for the flow, the warning limit, and the max job retention. These settings (along with the runtime parameters) can also be changed per job, which is explained in this section: :ref:`Editing Runtime Settings <projects__jobs__editing_a_batch_job>`.
 
 .. image:: /_static/images/flows/runtime_settings.png
@@ -264,7 +272,7 @@ You can also specify the following parameters to configure the import to better 
     * ``'on_failure'`` – Option for error handling during import. See :py:class:`~ibm_watsonx_data_integration.services.datastage.models.import_response_model.BatchImportOnFailure` for available options.
     * ``'conflict_resolution'`` – Option for handling conflict resolutions during import. See :py:class:`~ibm_watsonx_data_integration.services.datastage.models.import_response_model.BatchImportConflictResolution` for available options.
     * ``'import_only'`` – If true, will only import the batch flows and will not compile them.
-    * ``'include_dependencies'`` – If true, will not also import dependencies that the flow(s) have in the import file.
+    * ``'include_dependencies'`` – If true, will also import dependencies that the flow(s) have in the import file.
     * ``'replace_mode'`` – Option for replace mode method when conflict resolution is set to ``'replace'``. See :py:class:`~ibm_watsonx_data_integration.services.datastage.models.import_response_model.BatchImportReplaceMode` for available options.
     * ``'import_binaries'`` – If set to true, will also import compiled binaries found in the zip file.
     * ``'wait'`` – Specified wait period. See below for more details.

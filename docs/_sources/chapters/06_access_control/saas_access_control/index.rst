@@ -14,3 +14,5 @@ This section covers administrative tasks such as managing accounts, users, acces
    roles
    service_ids
    trusted_profiles
+   api_keys
+   policies

@@ -328,15 +328,19 @@ section that matches your client.
 
 .. _client_bob:
 
-Bob (VS Code)
-~~~~~~~~~~~~~
+Bob
+~~~
 
-Bob is the IBM AI coding assistant that runs inside Visual Studio Code. MCP servers
-are managed from the **MCP** section of Bob's settings panel.
+Bob is the IBM AI coding IDE, built on top of VS Code. It is a separate application,
+not a VS Code extension, so a standard VS Code installation does not include Bob.
+Download and install IBM Bob on the machine where you want to use it. Each user needs
+their own Bob installation. MCP servers are managed from the **MCP** section of Bob's
+settings panel.
 
 **Steps:**
 
-1. Open VS Code and click the **Bob** icon in the activity bar.
+1. Download and install IBM Bob, then open Bob and click the **Bob** icon in the
+   activity bar.
 2. Click the **Settings** (⚙️ gear icon) to open Bob's settings.
 3. Scroll to the **MCP** section.
 4. Click the **+** (plus) button in the bottom-right of the MCP server list to add a
@@ -350,7 +354,7 @@ are managed from the **MCP** section of Bob's settings panel.
 7. Add your chosen server entry from :ref:`config_blocks_stdio` into the
    ``"mcpServers"`` object and **save** the file.
 8. Click the **↺** (refresh) button next to the **+** to reload the server list.
-   The new server should appear immediately — no VS Code restart required.
+   The new server should appear immediately — no Bob restart required.
 
 **Example** ``mcp.json`` **after edit:**
 
@@ -481,7 +485,7 @@ VS Code supports MCP servers natively from version 1.99 onward.
 
 **Steps:**
 
-1. Open VS Code and open the **GitHub Copilot** panel (``⌃⌘I`` / ``Ctrl+Alt+I``).
+1. Open VS Code and access the **GitHub Copilot** panel (``⌃⌘I`` / ``Ctrl+Alt+I``).
 2. Click the **Settings** (⚙️ gear icon) in the Copilot panel header.
 3. Go to the **MCP Servers** tab.
 4. Click the **+** button to add a new server.

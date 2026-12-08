@@ -3,7 +3,7 @@
 Users
 =====
 
-The SDK provides functionality to interact with the users on Cloud Pak for Data.
+The SDK provides functionality to interact with users on Cloud Pak for Data.
 
 This includes operations such as:
     * Listing all users

@@ -5,6 +5,33 @@ What's new
 
 Below you will find release notes for each version of the ``ibm-watsonx-data-integration`` SDK as well as highlights of major features and/or fixes included in each release.
 
+2.2.0 (December 2026)
+------------------------
+* Dropped support for Python 3.10. The SDK now requires Python 3.11 or later.
+
+* Added support for API key management in SaaS.
+
+  See :ref:`API Keys <access_control__api_keys>`.
+
+* Added support for creating and deleting access policies for users, access groups, service IDs and service-to-service subjects in SaaS.
+
+  See :ref:`Policies <access_control__policies>`.
+
+* Added support for running streaming jobs in orchestration pipelines.
+
+  See :ref:`Orchestration Pipelines <preparing_data__pipelines__index>`.
+
+* Added support for force-deleting projects that are in an unrecoverable state with ``Platform.delete_project(project, force=True)``.
+
+  See :ref:`Projects <projects__projects>`.
+
+* Added support for new DataStage connectors and stages, including Microsoft SharePoint, and updated DataStage connection models.
+
+* Added support for DataStage flow version management.
+
+* Quality of life enhancements and bug fixes.
+
+
 2.1.0 (August 2026)
 ------------------------
 * Added support for importing batch flows from ISX files.
@@ -78,7 +105,7 @@ Below you will find release notes for each version of the ``ibm-watsonx-data-int
 
 * Fixed project asset ownership validation.
 
-  See :ref:`Projects  <projects__projects>`
+  See :ref:`Projects <projects__projects>`.
 
 * Python code generator enhancements and improvements.
 
@@ -240,7 +267,7 @@ Below you will find release notes for each version of the ``ibm-watsonx-data-int
 
   See :ref:`Access Control <access_control>`.
 
-* Engine and Environment API clients & model moved under streaming flows service.
+* Engine and Environment API clients & models moved under streaming flows service.
 
   See :ref:`Streaming Engines <projects__engines>` and :ref:`Streaming Environments <projects__environments_streaming>`.
 

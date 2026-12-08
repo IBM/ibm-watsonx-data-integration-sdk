@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Integration Assets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../05_preparing_data/udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../05_preparing_data/udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../05_preparing_data/udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../05_preparing_data/udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../05_preparing_data/datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -420,9 +434,22 @@ This method returns a <a class="reference internal" href="../../api/models.html#
 <span class="go">Job(name=&#39;Test Job&#39;, ...)</span>
 </pre></div>
 </div>
-<p>You can override parameter set values at job creation time by passing a dictionary to <code class="docutils literal notranslate"><span class="pre">runtime_parameters</span></code>.
-The dictionary keys should be in the format <code class="docutils literal notranslate"><span class="pre">&quot;parameter_set_name.parameter_name&quot;</span></code> for external parameters,
-or just <code class="docutils literal notranslate"><span class="pre">&quot;parameter_name&quot;</span></code> for local parameters:</p>
+<p>You can override parameter set values or set a default value set at job creation time by passing a dictionary to <code class="docutils literal notranslate"><span class="pre">runtime_parameters</span></code>.</p>
+<p>To select a default <a class="reference internal" href="../05_preparing_data/parameter_sets.html#preparing-data-parameter-sets-adding-value-sets"><span class="std std-ref">value set</span></a> for a parameter set, pass the parameter set name (no dot) as the key and the value set name as the value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Create a job with a default value set</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">job_with_value_set</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">create_job</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">flow</span><span class="o">=</span><span class="n">batch_flow_with_parameters</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Test Job with Value Set&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">description</span><span class="o">=</span><span class="s1">&#39;Job configured with a default value set&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">runtime_parameters</span><span class="o">=</span><span class="p">{</span>
+<span class="gp">... </span>        <span class="s1">&#39;myparamset&#39;</span><span class="p">:</span> <span class="s1">&#39;value_set_1&#39;</span>
+<span class="gp">... </span>    <span class="p">}</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">job_with_value_set</span>
+<span class="go">Job(name=&#39;Test Job with Value Set&#39;, ...)</span>
+</pre></div>
+</div>
+<p>To override individual parameter values, use <code class="docutils literal notranslate"><span class="pre">&quot;parameter_set_name.parameter_name&quot;</span></code> for external parameters, or just <code class="docutils literal notranslate"><span class="pre">&quot;parameter_name&quot;</span></code> for local parameters:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Create a job with runtime parameters to override parameter set values</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">job_with_runtime_parameters</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">create_job</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">flow</span><span class="o">=</span><span class="n">batch_flow_with_parameters</span><span class="p">,</span>
@@ -556,7 +583,7 @@ Batch flows include additional settings.</p>
 </div>
 </section>
 <section id="starting-a-job">
-<h2>Starting a Job<a class="headerlink" href="#starting-a-job" title="Link to this heading">#</a></h2>
+<span id="projects-jobs-starting-a-job"></span><h2>Starting a Job<a class="headerlink" href="#starting-a-job" title="Link to this heading">#</a></h2>
 <p>In the UI, you can start a job from the <strong>Job Details</strong> page by clicking the play icon.</p>
 <a class="reference internal image-reference" href="../../_images/job_details_page_start_job.jpeg"><img alt="Screenshot of the Job Details page with the play icon highlighted" class="align-center" src="../../_images/job_details_page_start_job.jpeg" style="width: 100%;" />
 </a>
@@ -576,8 +603,24 @@ This method returns a <a class="reference internal" href="../../api/models.html#
 </pre></div>
 </div>
 <p>You can override parameter values for a specific job run by passing a dictionary to <code class="docutils literal notranslate"><span class="pre">runtime_parameters</span></code>.
-This allows you to run the same job with different parameter values without modifying the job itself.
-The dictionary keys should be in the format <code class="docutils literal notranslate"><span class="pre">&quot;parameter_set_name.parameter_name&quot;</span></code> for external parameters,
+This allows you to run the same job with different parameter values without modifying the job itself.</p>
+<p><strong>Selecting a value set per run</strong></p>
+<p>To activate a named <a class="reference internal" href="../05_preparing_data/parameter_sets.html#preparing-data-parameter-sets-adding-value-sets"><span class="std std-ref">value set</span></a> for a single run
+without permanently changing the job definition, pass the parameter set name (no dot) as the key and the
+value set name as the value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Select a value set for a single run — does not mutate the job definition</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">job_run_with_value_set</span> <span class="o">=</span> <span class="n">job_with_runtime_parameters</span><span class="o">.</span><span class="n">start</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Test Job Run with Value Set&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">runtime_parameters</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;myparamset&#39;</span><span class="p">:</span> <span class="s1">&#39;value_set_1&#39;</span><span class="p">}</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">job_run_with_value_set</span>
+<span class="go">JobRun(...job_name=&#39;Test Job with Parameters&#39;...)</span>
+</pre></div>
+</div>
+<p>Compare this with <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.job_model.Job.edit_configuration" title="ibm_watsonx_data_integration.cpd_models.job_model.Job.edit_configuration"><code class="xref py py-meth docutils literal notranslate"><span class="pre">edit_configuration()</span></code></a>
+using <code class="docutils literal notranslate"><span class="pre">parameter_value_sets</span></code>, which sets a persistent default on the job itself.</p>
+<p><strong>Overriding individual parameters</strong></p>
+<p>To override the value of a single parameter, use <code class="docutils literal notranslate"><span class="pre">&quot;parameter_set_name.parameter_name&quot;</span></code> for external parameters,
 or just <code class="docutils literal notranslate"><span class="pre">&quot;parameter_name&quot;</span></code> for local parameters:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Start a job run with runtime parameters to override values</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">job_run_with_runtime_parameters</span> <span class="o">=</span> <span class="n">job_with_runtime_parameters</span><span class="o">.</span><span class="n">start</span><span class="p">(</span>
@@ -592,6 +635,20 @@ or just <code class="docutils literal notranslate"><span class="pre">&quot;param
 <span class="go">JobRun(...job_name=&#39;Test Job with Parameters&#39;...)</span>
 </pre></div>
 </div>
+<p>Both forms can be combined in a single call. The individual parameter override is applied on top of the
+selected value set:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Select a value set and also override one of its parameters in the same run</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">job_run_mixed</span> <span class="o">=</span> <span class="n">batch_job</span><span class="o">.</span><span class="n">start</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Test Job Run Mixed&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">runtime_parameters</span><span class="o">=</span><span class="p">{</span>
+<span class="gp">... </span>        <span class="s1">&#39;myparamset&#39;</span><span class="p">:</span><span class="s1">&#39;value_set_1&#39;</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s1">&#39;myparamset.param1&#39;</span><span class="p">:</span><span class="s1">&#39;special_value&#39;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">}</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">job_run_mixed</span>
+<span class="go">JobRun(...job_name=&#39;batch_job&#39;...)</span>
+</pre></div>
+</div>
 </section>
 <section id="retrieving-a-job-run">
 <h2>Retrieving a Job Run<a class="headerlink" href="#retrieving-a-job-run" title="Link to this heading">#</a></h2>
@@ -602,7 +659,7 @@ or just <code class="docutils literal notranslate"><span class="pre">&quot;param
 <div class="line"><br /></div>
 </div>
 <p>In the SDK, job runs can be retrieved using the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.job_model.Job.job_runs" title="ibm_watsonx_data_integration.cpd_models.job_model.Job.job_runs"><code class="xref py py-class docutils literal notranslate"><span class="pre">job_runs</span></code></a> property.
-You can filter the returned jobs by <code class="docutils literal notranslate"><span class="pre">space_id</span></code> and <code class="docutils literal notranslate"><span class="pre">state</span></code> attributes.
+You can filter the returned job runs by <code class="docutils literal notranslate"><span class="pre">space_id</span></code> and <code class="docutils literal notranslate"><span class="pre">state</span></code> attributes.
 This property returns a <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.job_model.JobRuns" title="ibm_watsonx_data_integration.cpd_models.job_model.JobRuns"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobRuns</span></code></a> object.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Returns a list of all job runs for given job</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">job</span><span class="o">.</span><span class="n">job_runs</span>

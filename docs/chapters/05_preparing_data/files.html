@@ -182,6 +182,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_streaming.html">Code Generation (Streaming)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/code_generation_connections.html">Code Generation for Connections</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/http_retry.html">HTTP Retry Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_getting_started_and_tutorials/parallel_processing.html">Processing a Collection in Parallel</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../04_projects/index.html">Integration Assets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -219,6 +220,17 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="udi/index.html">UDI (Unstructured Data Integration)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="udi/flows.html">Flows</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="udi/operators/index.html">Operators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="udi/operators/discovering_operators.html">Discovering Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="udi/operators/pipeline_operators.html">Pipeline Operators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="udi/operators/custom_operators.html">Custom Operators</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="udi/entity_extraction.html">Entity Extraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udi/settings.html">UDI Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udi/deployment_spaces.html">Deployment Spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udi/execution_logs.html">Execution Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="udi/branching_and_merging.html">Branching and Merging</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="datasources.html">Datasource Type</a></li>
@@ -242,6 +254,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/roles.html">Roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/service_ids.html">Service IDs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/trusted_profiles.html">Trusted Profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/api_keys.html">API Keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../06_access_control/saas_access_control/policies.html">Policies</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../06_access_control/aws_access_control/index.html">AWS Access Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -378,9 +392,9 @@ To download a file with actual data, you must make an additional method call.</p
 <section id="uploading-a-file">
 <span id="preparing-data-files-uploading-a-file"></span><h2>Uploading a File<a class="headerlink" href="#uploading-a-file" title="Link to this heading">#</a></h2>
 <p>In the UI, you can upload a new File by navigating to <strong>Overview -&gt; Add data to work with</strong>.</p>
-<a class="reference internal image-reference" href="../../_images/upload_file.png"><img alt="Screenshot of the File uploading in the UI - Step 1" class="align-center" src="../../_images/upload_file.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../../_images/upload_file.png"><img alt="Screenshot of the File upload in the UI - Step 1" class="align-center" src="../../_images/upload_file.png" style="width: 100%;" />
 </a>
-<a class="reference internal image-reference" href="../../_images/upload_file2.png"><img alt="Screenshot of the File uploading in the UI - Step 2" class="align-center" src="../../_images/upload_file2.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../../_images/upload_file2.png"><img alt="Screenshot of the File upload in the UI - Step 2" class="align-center" src="../../_images/upload_file2.png" style="width: 100%;" />
 </a>
 <p>In the SDK, to upload a new <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.connections_model.ConnectionFile" title="ibm_watsonx_data_integration.cpd_models.connections_model.ConnectionFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionFile</span></code></a>,
 use the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.platform.Platform.upload_file" title="ibm_watsonx_data_integration.platform.Platform.upload_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Platform.upload_file()</span></code></a> method.</p>
@@ -397,7 +411,7 @@ The <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_i
 <section id="retrieving-an-existing-file">
 <span id="preparing-data-files-retrieving-an-existing-file"></span><h2>Retrieving an existing File<a class="headerlink" href="#retrieving-an-existing-file" title="Link to this heading">#</a></h2>
 <p>In the UI, you can view Files by navigating to <strong>Assets -&gt; Data -&gt; Data assets</strong>.</p>
-<a class="reference internal image-reference" href="../../_images/get_files.png"><img alt="Screenshot of the File downloading in the UI" class="align-center" src="../../_images/get_files.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../../_images/get_files.png"><img alt="Screenshot of the File download in the UI" class="align-center" src="../../_images/get_files.png" style="width: 100%;" />
 </a>
 <p>In the SDK, Files can be retrieved using the <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.platform.Platform.files" title="ibm_watsonx_data_integration.platform.Platform.files"><code class="xref py py-class docutils literal notranslate"><span class="pre">Platform.files</span></code></a> property.</p>
 <p>This property returns a <a class="reference internal" href="../../api/models.html#ibm_watsonx_data_integration.cpd_models.connections_model.ConnectionFiles" title="ibm_watsonx_data_integration.cpd_models.connections_model.ConnectionFiles"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionFiles</span></code></a> object.</p>
